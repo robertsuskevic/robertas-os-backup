@@ -1,0 +1,687 @@
+<title>VFA individualus planas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: taktinės lentos idėja. Viršuje būsena, žemiau 4 skirtukai (Žaidėjai, Grupės, Savaitė, Katalogas). Telefone apatinė navigacija. */
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --sunk:#E8ECE6; --line:#D5DCD3; --fg:#14201A; --muted:#5A6A60;
+  --accent:#17734A; --accent-ink:#FFFFFF; --warn:#B45309; --danger:#B42318;
+  --t-aaa:#1F6FD1; --t-ovv:#C2410C; --t-fin:#B0185A; --t-bld:#0E7C86; --t-prs:#7C3AED; --t-def:#5B6B12; --t-phy:#A86B12; --t-men:#4B5768;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1512; --surface:#16201B; --sunk:#1D2923; --line:#2C3A33; --fg:#E7EEE9; --muted:#9AAAA1;
+  --accent:#43C080; --accent-ink:#06140D; --warn:#F0A54A; --danger:#FF7A6E;
+  --t-aaa:#6AA8FF; --t-ovv:#FF8A4C; --t-fin:#FF6FA3; --t-bld:#4FD1D9; --t-prs:#B79CFF; --t-def:#B8CC52; --t-phy:#F2C14E; --t-men:#A8B3C4;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1512; --surface:#16201B; --sunk:#1D2923; --line:#2C3A33; --fg:#E7EEE9; --muted:#9AAAA1;
+  --accent:#43C080; --accent-ink:#06140D; --warn:#F0A54A; --danger:#FF7A6E;
+  --t-aaa:#6AA8FF; --t-ovv:#FF8A4C; --t-fin:#FF6FA3; --t-bld:#4FD1D9; --t-prs:#B79CFF; --t-def:#B8CC52; --t-phy:#F2C14E; --t-men:#A8B3C4;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 96px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:34px;line-height:1.05}
+h2{font-size:24px;line-height:1.1}
+h3{font-size:19px;line-height:1.15}
+p{margin:0}
+.sub{color:var(--muted);font-size:14px}
+.eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--accent);font-weight:600}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.head .l{min-width:0;display:grid;gap:4px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;min-width:92px}
+.stat b{display:block;font-family:var(--display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:8px 0 18px;overflow-x:auto}
+nav.tabs button{font:600 15px var(--body);background:none;border:0;color:var(--muted);padding:10px 14px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+nav.bottom{display:none}
+@media (max-width:640px){
+  nav.tabs{display:none}
+  nav.bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  nav.bottom button{background:none;border:0;color:var(--muted);font:600 12px var(--body);display:grid;justify-items:center;gap:2px;padding:4px 0;cursor:pointer}
+  nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+  nav.bottom button[aria-selected="true"]{color:var(--accent)}
+  h1{font-size:28px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
+  .stat{min-width:0;padding:6px 8px}
+  .stat b{font-size:22px}
+  .stat span{font-size:11px;line-height:1.2;display:block}
+}
+.btn{font:600 14px var(--body);border-radius:8px;padding:9px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn.danger{color:var(--danger)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));align-items:start}
+.stack{display:grid;gap:12px;align-content:start}
+.note{border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;color:var(--muted);font-size:14px;background:var(--sunk)}
+.note b{color:var(--fg)}
+.sample-flag{display:inline-block;font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid var(--warn);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.25;border-radius:999px;padding:4px 10px;background:var(--sunk);border:1px solid transparent;color:var(--fg)}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.chip.coach{border-color:var(--fg)}
+.chip.coach::after{content:"T";font:700 10px var(--body);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pl{display:grid;gap:8px}
+.pl-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pl-name{font-weight:600;font-size:16px}
+.pl-pos{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.empty-q{font-size:13px;color:var(--warn)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.theme-card{border-left:4px solid var(--c)}
+.theme-card{align-content:start}
+.theme-card .tc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cnt{font-family:var(--display);font-size:30px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0}
+ul.drills{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--c)}
+.mix{display:grid;gap:6px}
+.mix-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 28px;gap:10px;align-items:center;font-size:14px}
+.mix-row b{text-align:right;font-variant-numeric:tabular-nums}
+.week-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.week-nav .wk{font-family:var(--display);font-size:22px;font-weight:600;min-width:0}
+.sess{display:grid;gap:10px}
+.sess-h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.md{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;background:var(--fg);color:var(--bg);border-radius:4px;padding:1px 7px}
+.station{border-left:3px solid var(--c);padding:6px 0 6px 10px;display:grid;gap:3px}
+.station .who{font-size:13px;color:var(--muted)}
+.match{background:var(--sunk);border-radius:var(--r);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mx{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.mx th,.mx td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.mx thead th{font:600 12px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border-bottom:2px solid var(--c,var(--line));background:var(--bg)}
+.mx th.pn,.mx td.pn{position:sticky;left:0;background:var(--bg);z-index:1;min-width:120px;max-width:150px;border-right:1px solid var(--line)}
+.mx td.pn b{display:block;font-size:14px}
+.mx td.pn span{font-size:11px;color:var(--muted)}
+.mx td.c{min-width:118px;max-width:170px}
+.mx td.c div{display:flex;gap:5px;align-items:baseline;line-height:1.3;margin:1px 0}
+.mx td.c div::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--c);transform:translateY(-1px)}
+.mx td.c div.co::before{background:none;border:1.5px solid var(--c);width:5px;height:5px}
+.mx tr.gh td{background:var(--sunk);font:700 14px var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--c);padding:6px 8px}
+.mx tr.gh td.pn{background:var(--sunk)}
+.mx tfoot td{font-weight:600;color:var(--muted);border-bottom:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fg);margin-right:5px}
+.legend i.co{background:none;border:1.5px solid var(--fg);width:6px;height:6px}
+.tl{display:grid;gap:6px}
+.tl-row{display:grid;grid-template-columns:88px 1fr;gap:10px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);cursor:pointer;text-align:left;font-family:var(--body);color:var(--fg)}
+.tl-row[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.tl-row .d{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tl-row .m{font-weight:600}
+.tl-row .m.free{color:var(--warn);font-weight:500}
+.cat-theme{display:grid;gap:8px}
+.cat-q{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line)}
+.cat-q:first-of-type{border-top:0}
+.cols2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.cols2{grid-template-columns:minmax(0,1fr)}}
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:flex;justify-content:center;align-items:flex-end}
+.sheet{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;
+  padding:18px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+@media (min-width:720px){.scrim{align-items:center}.sheet{border-radius:14px}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+input[type=text],input[type=date],textarea,select{font:15px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.pick{display:grid;gap:10px}
+.pick-theme{display:grid;gap:6px}
+.pick-theme h4{margin:0;font:600 13px var(--body);color:var(--c);text-transform:uppercase;letter-spacing:.06em}
+.opt{font:14px var(--body);border-radius:999px;padding:6px 11px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--bg);font-weight:600}
+.seg{display:inline-flex;justify-self:start;width:max-content;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 13px var(--body);border:0;background:var(--surface);color:var(--muted);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+table.prev{border-collapse:collapse;width:100%;font-size:14px}
+table.prev td,table.prev th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+.status{font-size:12px;color:var(--muted)}
+.status.err{color:var(--danger)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* IDP lenta (matrica) */
+.idp-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:12px 0 14px}
+.idp-sum div{background:var(--surface);padding:10px 12px;display:grid;gap:2px}
+.idp-sum b{font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.idp-sum span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.idp-sum small{font-size:12px;color:var(--muted)}
+.idp{width:100%;border-collapse:collapse;font-size:13px}
+.idp thead th{background:var(--surface);text-align:left;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.idp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:150px}
+.idp td.p{min-width:0}
+.idp tbody tr:hover td{background:var(--sunk)}
+.idp .who{display:flex;gap:10px;align-items:center;min-width:210px;cursor:pointer}
+.idp .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--display);background:var(--sunk);color:var(--fg);border:1px solid var(--line)}
+.idp .nm b{display:block;font-size:14px;line-height:1.2}
+.idp .nm>span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.idp .pos{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--fg);color:var(--bg);margin-right:6px}
+.idp .tg{display:flex;align-items:flex-start;gap:6px;line-height:1.3;margin:2px 0}
+.idp .tg i{flex:none;margin-top:4px;width:7px;height:7px;border-radius:2px;background:var(--c)}
+.idp .tg.co i{background:none;box-shadow:inset 0 0 0 1.5px var(--c)}
+.idp .dash{color:var(--line)}
+.idp tr.ln td{background:var(--bg);font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:14px 12px 6px;border-bottom:1px solid var(--fg)}
+.idp .st{display:flex;gap:4px}
+.idp .st span{font:600 10px var(--body);letter-spacing:.04em;padding:2px 6px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.idp .st span.ok{border-color:var(--accent);color:var(--accent)}
+.idp .wk b{font:700 18px/1 var(--display);font-variant-numeric:tabular-nums}
+.idp .wk span{display:block;font-size:11px;color:var(--muted)}
+@media (max-width:700px){
+  .idp-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idp thead{display:none}
+  .idp,.idp tbody,.idp tr,.idp td{display:block;width:100%}
+  .idp tbody tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .idp td{border:0;padding:3px 4px;display:grid;grid-template-columns:96px 1fr;gap:8px}
+  .idp td::before{content:attr(data-l);font:600 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+  .idp td.p{display:block}.idp td.p::before{content:none}
+  .idp td.e{display:none}
+  .idp tr.ln td{display:block}.idp tr.ln td::before{content:none}
+  .idp tbody tr:hover td{background:none}
+}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="l">
+      <span class="eyebrow">Vilnius FA · Pirmoji komanda · Tikslas 02</span>
+      <h1>Individualus planas, tarpsezonis 2026/27</h1>
+      <p class="sub">Kiekvienas žaidėjas renkasi 2 savybes, treneris prideda savo. Puslapis sugrupuoja žaidėjus pagal temas ir siūlo, kaip jas įdėti į treniruotes ir mikrociklus.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <main id="main"></main>
+  <p class="status" id="status">Jungiamasi prie duomenų…</p>
+</div>
+<nav class="bottom" id="bottom" role="tablist"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================== Katalogas: savybės pagal Roberto žaidimo modelį ===================== */
+var THEMES=[
+ {id:"aaa",name:"Žaidimas į priekį ir AAA",model:"Penetration is higher order · Play forward, break lines early · Find free player",days:["MD-3","MD-2"],area:"Dideli ir vidutiniai plotai",kpi:"Perdavimai į AAA: bandymai / sėkmingi; žaidimas pirmyn po priėmimo"},
+ {id:"ovv",name:"1v1 ir kamuolio valdymas",model:"Aggressive 1v1 · Not all 1v1 are equal · 1v1 6 scenarijai",days:["MD-4"],area:"Maži plotai, dvikovos 10–30 s",kpi:"Sėkmingi 1v1 puolime, ypač AAA zonoje"},
+ {id:"fin",name:"Užbaigimas ir baudos aikštelė",model:"Intention to score · Min. 3 players in the box · Finishing 1–2 touches",days:["MD-2","MD-1"],area:"Baudos aikštelė, trumpi aukštos kokybės blokai",kpi:"Smūgiai į vartus iš patekimų į baudos aikštelę (2026: 37 patekimai per rungtynes)"},
+ {id:"bld",name:"Statymas po spaudimu",model:"Possession-Based Attack · Take the ball out of pressure · 5 kanalai",days:["MD-3","MD-2"],area:"Phases build-up, didelė posesija",kpi:"Statymo sėkmė (2026: 64 %, tikslas 70 %+)"},
+ {id:"prs",name:"Presingas ir tranzicijos",model:"Defend forward · 6 sekundžių taisyklė · Pressing is the most offensive idea",days:["MD-4","MD-3"],area:"SSG ir didelės tranzicijos",kpi:"Kamuoliai susigrąžinti per 6 s; laimėti kamuoliai varžovų pusėje"},
+ {id:"def",name:"Gynyba ir dvikovos",model:"Compact & connected · Control space before the ball · ALL IN last meters",days:["MD-4"],area:"Maži plotai, overloads / underloads",kpi:"Laimėtos dvikovos (žemė / oras); antri kamuoliai"},
+ {id:"phy",name:"Fizinės savybės",model:"Intensity is the key · Žaidėjai priima sprendimus aukščiausiame intensyvume",days:["MD-4","MD-3"],area:"Jėga MD-4, ištvermė MD-3, greitis MD-2 mažu tūriu",kpi:"GPS / sprintų skaičius, kai bus šaltinis (T-015)"},
+ {id:"men",name:"Mentalitetas ir lyderystė",model:"Everyone responsible for everything · Players grow through feedback",days:["visos"],area:"Kiekvienoje treniruotėje, per susitarimus ir feedbacką",kpi:"Savaitės individualus tikslas: įvykdyta / ne"}
+];
+var Q=[
+ // aaa
+ {id:"scan",t:"aaa",n:"Skenavimas ir orientacija",kw:["skenav","apsidair","matyt","orientac","scan","dairyt","galva aukst"],d:["Rondo 4x2 su spalvų signalu už nugaros: prieš priimant pasakyti kryptį","3 zonų žaidimas: kamuolys tarp linijų galioja tik apsidairius prieš priėmimą"],k:"Žvilgsniai per 5 s iki priėmimo; skenavimas leidžia žaisti pirmyn 72 % vietoj 38 %"},
+ {id:"recv",t:"aaa",n:"Priėmimas atsisukus ir kūno padėtis",kw:["priemim","atsisuk","kuno padet","posuk","atvira kuno","receive"],d:["Rondo 3x3+3 su linijomis: priimti atvira kūno padėtimi ir žaisti per liniją","1v1 scenarijus „gynėjas už nugaros“: priėmimas ir apsisukimas"],k:"Priėmimai atsisukus į priekį / visi priėmimai"},
+ {id:"pass",t:"aaa",n:"Perdavimai pirmyn, linijų pramušimas",kw:["perdavim","pasai","pasas","pramus","vertikal","pirmyn","progres","linijas"],d:["Rondo 4x4+3 su 2 ir 3 linijų pasais (taškas už 3 linijų pasą)","8v8 per 5 kanalus: pasas turi kirsti bent 1 vertikalų kanalą"],k:"Linijų pramušimai per rungtynes (2026: 14, tikslas 20); pasai pirmyn virš 30 %"},
+ {id:"between",t:"aaa",n:"Žaidimas tarp linijų (AAA, kišenės)",kw:["tarp linij","kisen","aaa","laisv erdv","tarp saug"],d:["Up-Back-Through sekos: pasyvus gynėjas, tada aktyvus","8v8+3 su AAA zona: įvartis galioja tik po priėmimo AAA"],k:"Priėmimai AAA zonoje ir kas po jų: pasas pirmyn / smūgis"},
+ {id:"combo",t:"aaa",n:"Kombinacijos: siena ir trečias žaidėjas",kw:["sien","trecia","kombinac","one-two","derin","bendradarb"],d:["Out-in-out ir Up-Back-Through patternai: manekenai, tada gyvas gynėjas","SSG 5v5: +1 taškas už trečio žaidėjo kombinaciją"],k:"Trečio žaidėjo kombinacijos, vedančios į AAA"},
+ // ovv
+ {id:"drib",t:"ovv",n:"1v1 puolime ir driblingas",kw:["drib","1v1","1x1","1 prie 1","apzaid","vienas pries viena","fint","vedim"],d:["1v1 šeši scenarijai: iš priekio, už nugaros, iš krašto, dengiantis, be kontakto, oras","1v1 → 2v1 kanale: wingeris atšoka, FB kuria 2v1"],k:"Sėkmingi 1v1 puolime / bandymai"},
+ {id:"protect",t:"ovv",n:"Kamuolio apsauga po spaudimu",kw:["apsaug","islaik","nugara","kunu","pridengt","uzdeng kamuol"],d:["Rondo 5x2 mažame plote, 2 lietimų limitas","Gynėjas už nugaros (75 % elito situacijų): išlaikyti, atmesti arba apsisukti"],k:"Prarasti kamuoliai po spaudimu"},
+ {id:"weak",t:"ovv",n:"Silpnoji koja",kw:["silpn","kair","desin"],d:["Kiekvieno rondo vienas blokas tik silpnąja koja","40 perdavimų ir smūgių silpnąja koja per treniruotę (prieš / po)"],k:"Veiksmai silpnąja koja rungtynėse"},
+ {id:"control",t:"ovv",n:"Pirmas lietimas ir technika greityje",kw:["techni","kontrol","pirmas liet","kamuolio valdym","greityje","liet"],d:["Rondo progresija 3x1 → 4x2 → 5x2 didinant tempą","Priėmimas sprinto metu ir iškart pasas / smūgis"],k:"Techninės klaidos aukštame tempe"},
+ // fin
+ {id:"shot",t:"fin",n:"Smūgiavimas ir užbaigimas (1–2 lietimai)",kw:["smug","imus","uzbaig","finis","ivart","realiz","rezultatyv"],d:["Užbaigimas po 1–2 lietimų iš AAA zonos ir po kirtimo","Smūgiai po atkirtimų ir antrų kamuolių (MD-1, trumpai, aukšta kokybė)"],k:"Smūgiai į vartus / smūgiai; įvarčiai iš baudos aikštelės"},
+ {id:"box",t:"fin",n:"Judėjimas baudos aikštelėje",kw:["baudos","aikstel","atkirt","box","uzpild","pirm stulp","antr stulp"],d:["Skersai su min. 3 žaidėjais boxe: pirmas stulpas, antras, atkirtimas","Close opponent → receive behind: judėjimo laiko pratimas"],k:"Lietimai baudos aikštelėje; smūgiai po skersų"},
+ {id:"runs",t:"fin",n:"Bėgimai už nugarų (blind-side)",kw:["uz nugar","kirtim","begim","gyl","blind","atsivert","nubeg"],d:["Blind-side kirtimas po priėmimo AAA zonoje (2v2+1)","Up-Back-Through su kirtimu už gynybos linijos, ofsaido linija"],k:"Bėgimai už nugarų, gavus kamuolį"},
+ {id:"header",t:"fin",n:"Žaidimas galva puolime",kw:["zaidimas galva","smugis galva","smugiai galva","galva puol","galva"],d:["Smūgiai galva po skersų iš 1 / 5 kanalo: pirmas stulpas, antras stulpas, atkirtimas","Oro dvikovos baudos aikštelėje 10–30 s blokai su gynėju (MD-4)"],k:"Smūgiai galva į vartus; laimėtos oro dvikovos varžovų baudos aikštelėje"},
+ {id:"cross",t:"fin",n:"Skersai ir paskutinis pasas",kw:["skers","centrav","paskutin","asist","cross","cutback","atmet"],d:["Deep before wide: skersas po prasiveržimo (tikslas 40 % sėkmingų)","Cutback'ai iš 2 / 4 kanalo į baudos aikštelės vidurį"],k:"Sėkmingi skersai / skersai (tikslas 40 %)"},
+ // bld
+ {id:"underpress",t:"bld",n:"Žaidimas po spaudimu (statymas)",kw:["statym","build","po spaudim","spaudim","pradzi","nuo vartinink","isejim"],d:["Phases build-up: GK+4+2 prieš 4–6 spaudžiančius (MD-3)","Rondo 4x4+3: išeiti iš spaudimo per laisvą žaidėją"],k:"Statymo sėkmė (2026: 64 %, tikslas 70 %+)"},
+ {id:"switch",t:"bld",n:"Pusės keitimas ir ilgas perdavimas",kw:["ilgi perdav","ilgas perdav","ilgi pasai","ilgas pas","ilg","keitim","pus","switch","diagonal","toli"],d:["Overload-isolate: pritraukti vienoje pusėje, keisti per 2 linijas","Ilgi perdavimai į 1 / 5 kanalą su priėmimu bėgant"],k:"Sėkmingi pusės keitimai, po kurių 1v1 ar 2v1"},
+ {id:"position",t:"bld",n:"Pozicinis žaidimas ir rotacijos",kw:["pozic","rotac","issidest","kanal","struktur","taktik","vieta aiks"],d:["5 kanalų taisyklė 11v11: pasyviai, tada gyvai","Vidurio saugų rotacijos: CM nusileidžia tarp CB, kaip reaguoja varžovai"],k:"Teisingas išsidėstymas video klipuose (treneris vertina 1–5)"},
+ // prs
+ {id:"counter",t:"prs",n:"Kontrpresingas (6 s taisyklė)",kw:["kontrpres","counter","6 s","6 sek","praradim","iskart"],d:["SSG 5v5+2: po praradimo per 6 s laimėti kamuolį = taškas","Large transitions 4–8 min blokai (MD-3)"],k:"Kamuoliai susigrąžinti per 6 s"},
+ {id:"press",t:"prs",n:"Pirmas spaudimas ir presingo trigeriai",kw:["presing","spaust","trigeri","pirmas spaud","aukstas spaud","press"],d:["Trigerių atpažinimas: blogas lietimas, pasas atgal, kamuolys nepatogioje zonoje","Presingas 3–5 m ALL IN: 6v6+GK su spąstais krašte"],k:"Laimėti kamuoliai varžovų pusėje"},
+ {id:"transatt",t:"prs",n:"Tranzicija į puolimą",kw:["kontratak","tranzic","greita atak","control or go","puolim"],d:["Decide fast: control or go. Bangos 4v3 → 5v4","Laimėjus kamuolį: vienas saugus pasas arba iškart pirmyn"],k:"Atakos per 10 s po kamuolio laimėjimo"},
+ {id:"recover",t:"prs",n:"Grįžimas ir reakcija po praradimo",kw:["griz","reakc","atgal","sprint atgal","po prarad"],d:["Sprint behind the ball: bangos 3v2 su grįžtančiu","Reakcijos startai po praradimo signalo"],k:"Laikas iki grįžimo už kamuolio linijos"},
+ // def
+ {id:"d1v1",t:"def",n:"1v1 gynyboje",kw:["gynyb","gynim","dengim","atimt","1v1 gyn","gynej"],d:["1v1 gynyboje iš priekio ir iš krašto: nukreipti į kraštą","Kanalo 1v1: gynybinis laikymas ir ataka į kamuolį"],k:"Laimėtos 1v1 gynyboje / visos"},
+ {id:"air",t:"def",n:"Oro dvikovos",kw:["oro","galva","galvos","aukst kamuol","header"],d:["Oro dvikovų blokai 10–30 s (MD-4)","Pirmi į aukštą kamuolį, tada antras kamuolys"],k:"Laimėtos oro dvikovos %"},
+ {id:"second",t:"def",n:"Antri kamuoliai ir agresyvumas",kw:["antr kamuol","antri kamuol","dvikov","kov","agresyv"],d:["Antrų kamuolių žaidimas 6v6 po ilgo kamuolio","Kampiniai ir standartai: kas pirmas į antrą kamuolį"],k:"Laimėti antri kamuoliai"},
+ {id:"compact",t:"def",n:"Gynybos linija ir kūno padėtis",kw:["kompakt","gynybos linij","dengti erdv","saugoti erdv","atstum","trikamp"],d:["Defend with triangles: 4+2 slinkimas pagal kamuolį","BOX defending ir standartai prieš mus (tikslas: 1,5 varžovų smūgio po standartų)"],k:"Varžovų smūgiai iš baudos aikštelės"},
+ // phy
+ {id:"speed",t:"phy",n:"Greitis ir akceleracija",kw:["greit","sprint","start","akseler","sprogst"],d:["Starto ir akceleracijos serijos 5–20 m su sprendimu (MD-2 mažu tūriu)","Sprintas į erdvę už nugarų po signalo"],k:"Sprintų skaičius, maks. greitis (kai bus GPS)"},
+ {id:"endur",t:"phy",n:"Ištvermė ir kartotiniai sprintai",kw:["istverm","kondic","kartot","fizin","aerob","bego daug"],d:["Large game 4–8 min blokai (MD-3)","Tarpsezoniui: 2 kartotinių sprintų blokai per savaitę"],k:"Intensyvūs bėgimai paskutinėse 15 min"},
+ {id:"strength",t:"phy",n:"Jėga ir stabilumas dvikovose",kw:["jeg","stiprum","sporto sal","mase","stabilum","kontakt"],d:["Jėgos sesija 2 kartus per savaitę (MD-4 ir MD+2)","Dvikovos 10–30 s su kontaktu"],k:"Jėgos testai prieš ir po tarpsezonio"},
+ {id:"prev",t:"phy",n:"Traumų prevencija, apatinė kūno dalis",kw:["traum","prevenc","galini","hamstring","apatin","kojų raum","sausgysl"],d:["Nordic hamstring ir ekscentrinė jėga 2 kartus per savaitę (MD-4, MD+2)","Apšilimas su sprinto mechanika ir galinių raumenų aktyvacija prieš kiekvieną treniruotę"],k:"Galinių raumenų jėgos testas (Nordic) prieš ir po; treniruočių praleista dėl traumų"},
+ {id:"agility",t:"phy",n:"Judrumas ir krypties keitimas",kw:["judr","krypt","koordinac","lankst","mobil"],d:["Krypties keitimas su kamuoliu 1v1 kanaluose","Mobilumo ir kūno kontrolės rutina prieš kiekvieną treniruotę"],k:"Judrumo testas prieš ir po"},
+ // men
+ {id:"comm",t:"men",n:"Komunikacija ir lyderystė",kw:["komunik","lyder","kalb","vadov","balsas","susikalb"],d:["Kiekviename SSG kapitonas prieš startą pasako vieną sprendimą","Komunikacija: individualus → grandis → grupė (savaitės susitarimas)"],k:"Treneris vertina 1–5 kas savaitę"},
+ {id:"focus",t:"men",n:"Susikaupimas ir sprendimai",kw:["susikaup","koncentr","demes","sprendim","galvoj","focus","priimti sprend"],d:["Pirmos ir paskutinės 5 min: rezultatas skaičiuojamas dvigubai","Vienas video klipas per savaitę: ką mačiau, ką pasirinkau"],k:"Klaidos pirmose ir paskutinėse 5 min"},
+ {id:"conf",t:"men",n:"Pasitikėjimas ir atsparumas klaidoms",kw:["pasitikej","psicholog","atspar","klaid","dras","nerv","baim"],d:["Po klaidos: 6 s kontrpresingas kaip „reset“ taisyklė","Savaitės individualus tikslas ir trumpas feedbackas po treniruotės"],k:"Žaidėjo savivertinimas 1–5 kas savaitę"},
+ {id:"consist",t:"men",n:"Pastovumas ir standartai",kw:["pastov","standart","discipl","atsidav","intensyv","kasdien"],d:["Kiekvienoje treniruotėje vienas matuojamas standartas","„Ar šiandien pasiekei viską, ką galėjai?“ 1–5 savivertinimas"],k:"Savaitės standartas įvykdytas / ne"}
+];
+var AREAS=[{id:"ath",n:"Atletinis rengimas"},{id:"tech",n:"Technika"},{id:"tac",n:"Taktinės savybės"},{id:"men",n:"Mentalinės savybės"}];
+var QAREA={header:"tech",recv:"tech",control:"tech",weak:"tech",protect:"tech",drib:"tech",shot:"tech",cross:"tech",pass:"tech",air:"tech"};
+function areaOf(item){var t=themeOf(item);if(!t)return null;if(t==="phy")return "ath";if(t==="men")return "men";var id=typeof item==="string"?item:null;return (id&&QAREA[id])||"tac"}
+var TH={};THEMES.forEach(function(t){TH[t.id]=t});
+var QI={};Q.forEach(function(q){QI[q.id]=q});
+/* Draugiškos (iš 05_FOOTBALL/vfa_draugiskos_2027.md, 2026-11-23) */
+var FRIENDLIES=[
+ {d:"2026-12-12",m:"Kauno Žalgiris B – Vilnius FA",p:"Kaunas, 10:00"},
+ {d:"2027-01-16",m:"Transinvest A – Vilnius FA",p:"Rato arena, 19:00"},
+ {d:"2027-01-23",m:"Laisva data, ieškomas varžovas",free:1},
+ {d:"2027-01-30",m:"Skanstes SK – Vilnius FA",p:"Rimi Olympic Center, 14:00"},
+ {d:"2027-02-06",m:"Vilnius FA – FC Elva (preliminariai)",p:"Vilnius"},
+ {d:"2027-02-13",m:"Vilnius FA – RFS 2",p:"Vilnius"},
+ {d:"2027-02-20",m:"Laisva data, ieškomas varžovas",free:1},
+ {d:"2027-03-03",m:"Laisva data (trečiadienis)",free:1},
+ {d:"2027-03-10",m:"Laisva data (trečiadienis)",free:1}
+];
+var POS=["GK","CB","FB","DM","CM","AM","W","ST"];
+var EXAMPLE=[
+ {id:"ex1",name:"Žaidėjas A",pos:"CB",self:["underpress","switch"],coach:["air"]},
+ {id:"ex2",name:"Žaidėjas B",pos:"CM",self:["scan","shot"],coach:["recv"]},
+ {id:"ex3",name:"Žaidėjas C",pos:"W",self:["drib","shot"],coach:["runs","counter"]},
+ {id:"ex4",name:"Žaidėjas D",pos:"ST",self:["shot","strength"],coach:["box"]},
+ {id:"ex5",name:"Žaidėjas E",pos:"FB",self:["cross","speed"],coach:["d1v1"]},
+ {id:"ex6",name:"Žaidėjas F",pos:"DM",self:["pass","comm"],coach:["underpress"]}
+];
+
+/* ===================== Pagalbinės ===================== */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim()}
+function match(text){
+  var t=norm(text),best=null,bs=0;
+  Q.forEach(function(q){var s=0;q.kw.forEach(function(k){if(t.indexOf(norm(k))>=0)s+=k.length>4?2:1});if(norm(q.n)===t)s+=10;if(s>bs){bs=s;best=q}});
+  return best;
+}
+function themeOf(item){ // item: catalog id arba {free,t}
+  if(typeof item==="string") return QI[item]?QI[item].t:null;
+  return item&&item.t||null;
+}
+function itemName(item){return typeof item==="string"?(QI[item]?QI[item].n:item):(item&&item.free)||""}
+function chip(item,coach){var t=themeOf(item);return '<span class="chip'+(coach?' coach':'')+'" style="--c:var(--t-'+(t||"men")+')" title="'+(coach?"Trenerio pridėta":"Žaidėjo pasirinkta")+'"><i'+(t?'':' style="background:var(--line)"')+'></i>'+esc(itemName(item))+'</span>'}
+function toast(m){var el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},2200)}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parseD(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function mondayOf(d){var x=new Date(d);var w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+var MON=["saus.","vas.","kov.","bal.","geg.","birž.","liep.","rugp.","rugs.","spal.","lapkr.","gruod."];
+function fmt(d){return d.getDate()+" "+MON[d.getMonth()]}
+var WD=["Sk","Pr","An","Tr","Kt","Pn","Št"];
+
+/* ===================== Būsena ===================== */
+var S={work:[],team:[],players:[],settings:{start:"2026-11-30",sessions:4},live:false,db:null,tab:"zaidejai",week:0};
+function realPlayers(){return S.players}
+function viewPlayers(){return S.players.length?S.players:EXAMPLE}
+function isSample(){return !S.players.length}
+
+/* ===================== Analizė ===================== */
+function analyse(players){
+  var by={};THEMES.forEach(function(t){by[t.id]={theme:t,players:[],score:0,qual:{}}});
+  var open=[];
+  players.forEach(function(p){
+    var seen={};
+    (p.self||[]).forEach(function(it){add(p,it,false)});
+    (p.coach||[]).forEach(function(it){add(p,it,true)});
+    function add(p,it,coach){var t=themeOf(it);if(!t){open.push({p:p,it:it});return}
+      var b=by[t];b.score+=coach?1.5:1;var key=itemName(it);b.qual[key]=(b.qual[key]||0)+1;
+      if(!seen[t]){seen[t]={p:p,items:[]};b.players.push(seen[t])}seen[t].items.push({it:it,coach:coach});}
+  });
+  var list=THEMES.map(function(t){return by[t.id]}).sort(function(a,b){return b.score-a.score||b.players.length-a.players.length});
+  return {list:list,open:open};
+}
+
+/* ===================== Atvaizdavimas ===================== */
+var TABS=[["zaidejai","Žaidėjai","M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8"],
+          ["matrica","Matrica","M3 3h18v18H3zM3 9h18M3 15h18M9 3v18"],
+          ["grupes","Grupės","M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+          ["savaite","Savaitė","M4 5h16v16H4zM4 10h16M9 3v4M15 3v4"],
+          ["katalogas","Katalogas","M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"]];
+function nav(){
+  document.getElementById("tabs").innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>'}).join("");
+  document.getElementById("bottom").innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="'+t[2]+'"/></svg>'+t[1]+'</button>'}).join("");
+}
+function stats(){
+  var ps=realPlayers(),withA=ps.filter(function(p){return (p.self||[]).length>=2}).length,withC=ps.filter(function(p){return (p.coach||[]).length}).length;
+  var an=analyse(viewPlayers()).list.filter(function(g){return g.players.length>=3}).length;
+  document.getElementById("stats").innerHTML=
+    '<div class="stat"><b>'+ps.length+'</b><span>žaidėjų</span></div>'+
+    '<div class="stat"><b>'+withA+'/'+ps.length+'</b><span>atsakė (2 savybės)</span></div>'+
+    '<div class="stat"><b>'+withC+'</b><span>su trenerio savybe</span></div>'+
+    '<div class="stat"><b>'+an+'</b><span>grupinių temų'+(isSample()?' *':'')+'</span></div>';
+}
+function render(){
+  nav();stats();
+  var m=document.getElementById("main");
+  m.innerHTML=V[S.tab]();
+  if(V[S.tab+"After"])V[S.tab+"After"]();
+}
+function sampleNote(){
+  return isSample()?'<div class="note"><b>Rodomas pavyzdys.</b> Žaidėjų dar nėra, todėl grupės ir savaitės planas apskaičiuoti pagal 6 išgalvotus žaidėjus (A–F). Įvedus tikrus žaidėjus, pavyzdys dingsta.</div>':'';
+}
+function teamCard(){
+  if(!S.team.length)return '';
+  return '<article class="card stack" style="margin:12px 0"><div class="sess-h"><h3>Komandos prioritetai</h3><span class="sub">trenerio, visai komandai</span></div>'+
+    S.team.map(function(t){return '<div class="station" style="--c:var(--t-'+esc(t.theme||"men")+')"><b>'+esc(t.t)+'</b>'+(t.why?'<span class="sub">'+esc(t.why)+'</span>':'')+
+      '<ul class="drills">'+(t.d||[]).map(function(d){return '<li>'+esc(d)+'</li>'}).join("")+'</ul>'+(t.k?'<span class="sub">Matuojame: '+esc(t.k)+'</span>':'')+'<span class="who">'+esc((t.days||[]).join(", "))+'</span></div>'}).join("")+'</article>';
+}
+var V={};
+V.zaidejai=function(){
+  var ps=realPlayers();
+  var h='<div class="toolbar"><div class="row"><button class="btn pri" data-act="add">+ Žaidėjas</button><button class="btn" data-act="paste">Įklijuoti atsakymus</button></div>'+
+        '<button class="btn ghost sm" data-act="askcopy">Kopijuoti klausimą žaidėjams</button></div>';
+  if(!ps.length){
+    h+='<div class="note"><b>Žaidėjų dar nėra.</b> Pridėk žaidėją ranka arba įklijuok jų atsakymus iš WhatsApp ar Messenger, po vieną eilutę: <code>Vardas: savybė, savybė</code>. Puslapis pats atpažįsta savybes pagal katalogą, o neatpažintas palieka kaip tekstą.</div>';
+    h+='<h3 style="margin:18px 0 10px">Pavyzdys<span class="sample-flag">pavyzdys</span></h3>';
+    h+='<div class="grid">'+EXAMPLE.map(function(p){return pcard(p,true)}).join("")+'</div>';
+    return h;
+  }
+  var sorted=ps.slice().sort(function(a,b){return POS.indexOf(a.pos)-POS.indexOf(b.pos)||String(a.name).localeCompare(b.name,"lt")});
+  h+='<div class="grid">'+sorted.map(function(p){return pcard(p,false)}).join("")+'</div>';
+  return h;
+};
+function pcard(p,sample){
+  var self=p.self||[],coach=p.coach||[];
+  return '<article class="card pl"><div class="pl-top"><div><div class="pl-name">'+esc(p.name)+'</div><div class="pl-pos">'+esc(p.pos||"–")+'</div></div>'+
+    (sample?'':'<div class="row"><button class="btn sm" data-act="plan" data-id="'+esc(p.id)+'">Planas</button><button class="btn sm" data-act="edit" data-id="'+esc(p.id)+'">Keisti</button></div>')+'</div>'+
+    '<div><div class="lbl">Žaidėjas nori</div>'+(self.length?'<div class="chips">'+self.map(function(i){return chip(i,false)}).join("")+'</div>':'<div class="empty-q">Laukiama atsakymo</div>')+
+    (p.selfRaw?'<p class="sub" style="margin-top:4px">„'+esc(p.selfRaw)+'“</p>':'')+'</div>'+
+    '<div><div class="lbl">Treneris prideda</div>'+(coach.length?'<div class="chips">'+coach.map(function(i){return chip(i,true)}).join("")+'</div>':'<div class="sub">Dar nepridėta</div>')+'</div>'+
+    (p.note?'<p class="sub">'+esc(p.note)+'</p>':'')+'</article>';
+}
+var LINES=[["GK","Vartininkai",["GK"]],["DEF","Gynėjai",["CB","FB"]],["MID","Saugai",["DM","CM","AM"]],["ATT","Puolėjai",["W","ST"]],["NA","Pozicija nenurodyta",[""]]];
+function initials(n){return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x[0]}).join("").toUpperCase()}
+function workFor(id){return S.work.filter(function(w){return (w.players||[]).indexOf(id)>=0}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))})}
+V.matrica=function(){
+  var ps=viewPlayers(),an=analyse(ps);
+  var cnt={};AREAS.forEach(function(a){cnt[a.id]=0});
+  ps.forEach(function(p){var seen={};(p.self||[]).concat(p.coach||[]).forEach(function(i){var a=areaOf(i);if(a&&!seen[a]){seen[a]=1;cnt[a]++}})});
+  var h=sampleNote()+'<div class="idp-sum">'+AREAS.map(function(a){return '<div><span>'+esc(a.n)+'</span><b>'+cnt[a.id]+'</b><small>iš '+ps.length+' žaidėjų</small></div>'}).join("")+'</div>';
+  h+='<div class="toolbar"><div class="legend"><span><i style="border-radius:2px"></i>žaidėjo pasirinkta</span><span><i class="co" style="border-radius:2px"></i>trenerio pridėta</span><span>Spalva = treniruočių tema</span></div>'+(isSample()?'':'<button class="btn sm" data-act="paste">Įklijuoti atsakymus</button>')+'</div>';
+  h+='<div class="card scroll" style="padding:0"><table class="idp"><thead><tr><th>Žaidėjas</th>'+AREAS.map(function(a){return '<th>'+esc(a.n)+'</th>'}).join("")+'<th>Būsena</th><th>Atlikta</th></tr></thead><tbody>';
+  LINES.forEach(function(L){
+    var rows=ps.filter(function(p){return L[2].indexOf(p.pos||"")>=0});if(!rows.length)return;
+    rows.sort(function(a,b){return POS.indexOf(a.pos)-POS.indexOf(b.pos)||String(a.name).localeCompare(b.name,"lt")});
+    h+='<tr class="ln"><td colspan="'+(AREAS.length+3)+'">'+esc(L[1])+' · '+rows.length+'</td></tr>';
+    rows.forEach(function(p){
+      var w=isSample()?[]:workFor(p.id),pn=(p.note||"").match(/Pozicijos?:\s*([^.]+)/);
+      h+='<tr><td class="p"><div class="who" '+(isSample()?'':'data-act="plan" data-id="'+esc(p.id)+'"')+'><span class="av">'+esc(initials(p.name))+'</span><span class="nm"><b>'+esc(p.name)+'</b><span>'+(p.pos?'<span class="pos">'+esc(p.pos)+'</span>':'')+(pn?esc(pn[1]):'')+'</span></span></div></td>'+
+        AREAS.map(function(a){var cell=[];
+          function put(i,co){if(areaOf(i)===a.id)cell.push('<div class="tg'+(co?' co':'')+'" style="--c:var(--t-'+themeOf(i)+')"><i></i><span>'+esc(itemName(i))+'</span></div>')}
+          (p.self||[]).forEach(function(i){put(i,false)});(p.coach||[]).forEach(function(i){put(i,true)});
+          return '<td data-l="'+esc(a.n)+'"'+(cell.length?'':' class="e"')+'><div>'+(cell.join("")||'<span class="dash">—</span>')+'</div></td>'}).join("")+
+        '<td data-l="Būsena"><div class="st"><span class="'+((p.self||[]).length>=2?'ok':'')+'">Žaidėjas</span><span class="'+((p.coach||[]).length?'ok':'')+'">Treneris</span></div></td>'+
+        '<td data-l="Atlikta"'+(w.length?'':' class="e"')+'><div class="wk"><b>'+w.length+'</b>'+(w.length?'<span>pask. '+esc(fmt(parseD(w[0].date)))+'</span>':'<span>dar nėra</span>')+'</div></td></tr>';
+    });
+  });
+  h+='</tbody></table></div>';
+  if(an.open.length)h+='<p class="sub" style="margin-top:8px">Nepriskirta temai: '+an.open.map(function(o){return esc(o.p.name)+' („'+esc(itemName(o.it))+'“)'}).join(", ")+'.</p>';
+  h+='<p class="sub" style="margin-top:8px">Paspausk žaidėją: jo planas ir atliktas darbas. Grupės treniruotėms yra skirtuke Grupės.</p>';
+  return h;
+};
+V.grupes=function(){
+  var an=analyse(viewPlayers()),list=an.list.filter(function(g){return g.players.length});
+  var max=Math.max.apply(null,list.map(function(g){return g.score}).concat([1]));
+  var h=sampleNote()+teamCard()+'<div class="cols2" style="margin:12px 0 18px"><div class="card stack"><h3>Temų svoris</h3><p class="sub">Žaidėjo savybė = 1, trenerio = 1,5. Kuo ilgesnė juosta, tuo daugiau treniruočių laiko tema gauna.</p><div class="mix">'+
+    list.map(function(g){return '<div class="mix-row" style="--c:var(--t-'+g.theme.id+')"><span>'+esc(g.theme.name)+'</span><div class="bar"><span style="width:'+Math.round(g.score/max*100)+'%"></span></div><b>'+g.players.length+'</b></div>'}).join("")+
+    '</div></div><div class="card stack"><h3>Kaip skaityti</h3><p class="sub"><b>3 ir daugiau žaidėjų</b>: grupinis blokas treniruotėje (stotis 20–25 min, savo aikštės plote). <b>1–2 žaidėjai</b>: individualus darbas 15 min prieš ar po treniruotės, arba porose. Kiekviena tema susieta su žaidimo modelio principu ir savo MD diena pagal taktinę periodizaciją.</p>'+
+    (an.open.length?'<p class="sub"><b>Nepriskirta temai ('+an.open.length+'):</b> '+an.open.map(function(o){return esc(o.p.name)+' („'+esc(itemName(o.it))+'“)'}).join(", ")+'. Atidaryk žaidėją ir priskirk temą.</p>':'')+'</div></div>';
+  h+='<div class="grid">'+list.map(function(g){
+    var t=g.theme,group=g.players.length>=3;
+    var qs=Object.keys(g.qual).sort(function(a,b){return g.qual[b]-g.qual[a]});
+    var drills=[];qs.forEach(function(n){var q=Q.filter(function(x){return x.n===n})[0];if(q)drills.push(q.d[0])});
+    return '<article class="card theme-card stack" style="--c:var(--t-'+t.id+')"><div class="tc-h"><h3>'+esc(t.name)+'</h3><span class="cnt">'+g.players.length+'</span></div>'+
+      '<p class="sub">'+(group?'Grupinis blokas':'Individualus darbas')+' · '+esc(t.days.join(", "))+'</p>'+
+      '<div class="chips">'+g.players.map(function(x){return '<span class="chip" style="--c:var(--t-'+t.id+')"><i></i>'+esc(x.p.name)+(x.p.pos?' · '+esc(x.p.pos):'')+(x.items.some(function(i){return i.coach})?' <small style="color:var(--muted)">T</small>':'')+'</span>'}).join("")+'</div>'+
+      '<dl class="kv"><dt>Savybės</dt><dd>'+qs.map(function(n){return esc(n)+(g.qual[n]>1?' ×'+g.qual[n]:'')}).join("; ")+'</dd><dt>Modelis</dt><dd>'+esc(t.model)+'</dd><dt>Plotas</dt><dd>'+esc(t.area)+'</dd><dt>Matuojame</dt><dd>'+esc(t.kpi)+'</dd></dl>'+
+      '<div><div class="lbl" style="margin-bottom:4px">Pratimai</div><ul class="drills">'+drills.slice(0,3).map(function(d){return '<li>'+esc(d)+'</li>'}).join("")+'</ul></div></article>';
+  }).join("")+'</div>';
+  return h;
+};
+/* ---------- Savaitė / mikrociklas ---------- */
+var SESS={
+ 3:[{wd:2,md:"MD-4",name:"Maži plotai: dvikovos, overloads, SSG",slot:"MD-4"},{wd:3,md:"MD-3",name:"Dideli plotai: posesija, tranzicijos, statymas",slot:"MD-3"},{wd:5,md:"MD-2/-1",name:"Vidutiniai plotai, užbaigimas, standartai",slot:"MD-2"}],
+ 4:[{wd:2,md:"MD-4",name:"Maži plotai: dvikovos, overloads, SSG",slot:"MD-4"},{wd:3,md:"MD-3",name:"Dideli plotai: posesija, tranzicijos, statymas",slot:"MD-3"},{wd:4,md:"MD-2",name:"Vidutiniai plotai: phases build-up, medium game",slot:"MD-2"},{wd:5,md:"MD-1",name:"Aktyvacija, užbaigimas, standartai (45–70 min)",slot:"MD-1"}],
+ 5:[{wd:1,md:"MD+2",name:"Atsigavimas + individualus darbas, jėga",slot:"MD+2"},{wd:2,md:"MD-4",name:"Maži plotai: dvikovos, overloads, SSG",slot:"MD-4"},{wd:3,md:"MD-3",name:"Dideli plotai: posesija, tranzicijos, statymas",slot:"MD-3"},{wd:4,md:"MD-2",name:"Vidutiniai plotai: phases build-up, medium game",slot:"MD-2"},{wd:5,md:"MD-1",name:"Aktyvacija, užbaigimas, standartai (45–70 min)",slot:"MD-1"}]
+};
+function weeks(){
+  var start=mondayOf(parseD(S.settings.start||"2026-11-30")),end=parseD("2027-03-14"),out=[],i=0;
+  for(var w=new Date(start);w<=end&&i<30;w=addDays(w,7),i++){
+    var we=addDays(w,6),f=FRIENDLIES.filter(function(x){var d=parseD(x.d);return d>=w&&d<=we})[0]||null;
+    out.push({i:i,mon:w,sun:we,match:f});
+  }
+  return out;
+}
+function weekPlan(wk,an){
+  var themes=an.list.filter(function(g){return g.players.length});
+  var n=themes.length;
+  // dvi savaitės fokusas temos pagal svorį (rotacija), kitos palaikomos
+  var focus=n?[themes[wk.i%n],themes[(wk.i+1)%n]].filter(function(x,j,a){return a.indexOf(x)===j}):[];
+  var sessions=(SESS[S.settings.sessions]||SESS[4]).map(function(s){return {s:s,st:[]}});
+  function slotFits(t,s){if(t.days[0]==="visos")return false;return t.days.indexOf(s.slot)>=0||(s.slot==="MD+2"&&(t.id==="phy"||t.id==="ovv"))}
+  themes.forEach(function(g,k){
+    var cands=sessions.filter(function(x){return slotFits(g.theme,x.s)});
+    if(!cands.length)cands=g.theme.id==="men"?[]:[sessions[k%sessions.length]];
+    if(wk.match&&!wk.match.free){cands=cands.filter(function(x){return x.s.slot!=="MD-1"||g.theme.id==="fin"});if(!cands.length)cands=[sessions[1%sessions.length]]}
+    var isF=focus.indexOf(g)>=0;
+    var pick=cands.length?cands.slice().sort(function(a,b){return a.st.length-b.st.length})[0]:null;
+    if(!pick)return;
+    var q=null;var qn=Object.keys(g.qual);var qq=Q.filter(function(x){return qn.indexOf(x.n)>=0});
+    if(qq.length){var qx=qq[wk.i%qq.length];q={n:qx.n,d:qx.d[wk.i%2]}}
+    pick.st.push({g:g,focus:isF,q:q,min:isF?25:15});
+    if(isF&&cands.length>1){var second=cands.filter(function(x){return x!==pick})[0];if(qq.length){var q2=qq[(wk.i+1)%qq.length];second.st.push({g:g,focus:true,q:{n:q2.n,d:q2.d[(wk.i+1)%2]},min:15})}}
+  });
+  return {focus:focus,sessions:sessions,men:themes.filter(function(g){return g.theme.id==="men"})[0]};
+}
+V.savaite=function(){
+  var an=analyse(viewPlayers()),ws=weeks();if(S.week>=ws.length)S.week=0;
+  var wk=ws[S.week],plan=weekPlan(wk,an);
+  var h=sampleNote()+'<div class="toolbar" style="margin-top:12px"><div class="row"><label class="f" style="min-width:150px">Pradžia<input type="date" id="f-start" value="'+esc(S.settings.start)+'"></label>'+
+    '<div class="f" style="display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600">Treniruotės per savaitę<div class="seg" id="seg">'+[3,4,5].map(function(n){return '<button data-sess="'+n+'" aria-pressed="'+(S.settings.sessions==n)+'">'+n+'</button>'}).join("")+'</div></div></div></div>';
+  h+='<div class="cols2"><div class="stack">';
+  h+='<div class="week-nav"><button class="btn sm" data-wk="-1" aria-label="Ankstesnė savaitė">←</button><span class="wk">'+(S.week+1)+' sav. · '+fmt(wk.mon)+' – '+fmt(wk.sun)+'</span><button class="btn sm" data-wk="1" aria-label="Kita savaitė">→</button></div>';
+  if(wk.match) h+='<div class="match"><span class="md">MD</span><div><b>'+esc(wk.match.m)+'</b><div class="sub">'+esc(WD[parseD(wk.match.d).getDay()]+" "+fmt(parseD(wk.match.d)))+(wk.match.p?' · '+esc(wk.match.p):'')+'</div></div></div>';
+  else h+='<div class="match"><div><b>Savaitė be rungtynių</b><div class="sub">Didesnis individualaus darbo tūris: fokuso temoms po 25 min.</div></div></div>';
+  if(plan.focus.length) h+='<p class="sub">Savaitės fokusas: '+plan.focus.map(function(g){return '<b style="color:var(--t-'+g.theme.id+')">'+esc(g.theme.name)+'</b>'}).join(" ir ")+'. Temos keičiasi kas savaitę pagal svorį, todėl per 4–5 savaites kiekviena tema būna fokuse.</p>';
+  plan.sessions.forEach(function(x){
+    h+='<article class="card sess"><div class="sess-h"><h3>'+WD[x.s.wd]+' · '+esc(x.s.name)+'</h3><span class="md">'+esc(x.s.md)+'</span></div>';
+    var tp=S.team.filter(function(t){return (t.days||[]).indexOf(x.s.slot)>=0});
+    if(tp.length) h+='<div class="lbl">Komandinė dalis</div>'+tp.map(function(t){return '<div class="station" style="--c:var(--t-'+esc(t.theme||"men")+')"><b>'+esc(t.t)+'</b><span>'+esc((t.d||[])[(S.week+(t.days||[]).indexOf(x.s.slot))%Math.max(1,(t.d||[]).length)]||"")+'</span></div>'}).join("");
+    if(!x.st.length) h+='<p class="sub">Individualaus bloko šią dieną nėra.</p>';
+    else h+='<div class="lbl">Individualus blokas</div>'+x.st.map(function(st){var g=st.g;return '<div class="station" style="--c:var(--t-'+g.theme.id+')"><b>'+esc(g.theme.name)+' · '+st.min+' min'+(st.focus?' · fokusas':'')+'</b>'+(st.q?'<span>'+esc(st.q.d)+'</span>':'')+'<span class="who">'+g.players.map(function(p){return esc(p.p.name)}).join(", ")+(g.players.length<3?' (individualiai / poroje)':'')+'</span></div>'}).join("");
+    h+='</article>';
+  });
+  if(plan.men) h+='<div class="card station" style="--c:var(--t-men)"><b>Mentalitetas, kiekvieną dieną</b><span>'+esc(plan.men.players.map(function(p){return p.p.name}).join(", "))+': vienas savaitės tikslas, aptariamas pirmadienį, įvertinamas penktadienį.</span></div>';
+  h+='</div><div class="stack"><h3>Tarpsezonio savaitės</h3><p class="sub">Paspausk savaitę, kad matytum jos planą. Draugiškos iš rungtynių sąrašo; laisvos datos pažymėtos oranžine.</p><div class="tl">'+
+    ws.map(function(w){return '<button class="tl-row" data-goweek="'+w.i+'" aria-current="'+(w.i===S.week)+'"><span class="d">'+fmt(w.mon)+'</span><span>'+(w.match?'<span class="m'+(w.match.free?' free':'')+'">'+esc(w.match.m)+'</span>':'<span class="sub">Be rungtynių</span>')+'</span></button>'}).join("")+'</div></div></div>';
+  return h;
+};
+V.katalogas=function(){
+  return '<p class="sub" style="margin-bottom:14px">'+Q.length+' savybės, sugrupuotos į '+THEMES.length+' temas pagal tavo žaidimo modelį ir metodiką. Žaidėjų atsakymai atpažįstami pagal šias savybes.</p><div class="grid">'+
+    THEMES.map(function(t){return '<article class="card cat-theme theme-card" style="--c:var(--t-'+t.id+')"><h3>'+esc(t.name)+'</h3><p class="sub">'+esc(t.model)+' · '+esc(t.days.join(", "))+'</p>'+
+      Q.filter(function(q){return q.t===t.id}).map(function(q){return '<div class="cat-q"><b>'+esc(q.n)+'</b><ul class="drills">'+q.d.map(function(d){return '<li>'+esc(d)+'</li>'}).join("")+'</ul><span class="sub">Matuojame: '+esc(q.k)+'</span></div>'}).join("")+'</article>'}).join("")+'</div>';
+};
+
+/* ===================== Lapas (redagavimas, įklijavimas, planas) ===================== */
+function sheet(html){
+  closeSheet();
+  var s=document.createElement("div");s.className="scrim";s.id="scrim";s.innerHTML='<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>';
+  s.addEventListener("click",function(e){if(e.target===s)closeSheet()});
+  document.body.appendChild(s);
+  var f=s.querySelector("input,textarea");if(f)f.focus();
+}
+function closeSheet(){var s=document.getElementById("scrim");if(s)s.remove()}
+var ED=null;
+function editPlayer(id){
+  var p=realPlayers().filter(function(x){return x.id===id})[0];
+  ED=p?JSON.parse(JSON.stringify(p)):{id:"p"+Date.now().toString(36),name:"",pos:"",self:[],coach:[],note:"",selfRaw:""};
+  ED.self=ED.self||[];ED.coach=ED.coach||[];ED._mode="self";
+  drawEditor(!!p);
+}
+function drawEditor(existing){
+  var picks=ED[ED._mode];
+  var free=picks.filter(function(i){return typeof i!=="string"});
+  var h='<div class="sheet-h"><h2>'+(existing?esc(ED.name):'Naujas žaidėjas')+'</h2><button class="btn ghost sm" data-act="close">Uždaryti</button></div>'+
+   '<div class="row" style="align-items:flex-end"><label class="f" style="flex:2;min-width:180px">Vardas<input type="text" id="e-name" value="'+esc(ED.name)+'" autocomplete="off"></label>'+
+   '<label class="f" style="flex:1;min-width:110px">Pozicija<select id="e-pos"><option value="">–</option>'+POS.map(function(p){return '<option'+(ED.pos===p?' selected':'')+'>'+p+'</option>'}).join("")+'</select></label></div>'+
+   '<div class="seg" id="e-mode"><button data-mode="self" aria-pressed="'+(ED._mode==="self")+'">Žaidėjas nori ('+ED.self.length+')</button><button data-mode="coach" aria-pressed="'+(ED._mode==="coach")+'">Treneris prideda ('+ED.coach.length+')</button></div>'+
+   '<p class="sub">'+(ED._mode==="self"?'Pažymėk 2 savybes, kurias žaidėjas pats pasirinko.':'Pažymėk 1–2 savybes iš savo pusės.')+'</p>'+
+   '<div class="pick">'+THEMES.map(function(t){return '<div class="pick-theme" style="--c:var(--t-'+t.id+')"><h4>'+esc(t.name)+'</h4><div class="chips">'+
+     Q.filter(function(q){return q.t===t.id}).map(function(q){return '<button class="opt" data-q="'+q.id+'" aria-pressed="'+(picks.indexOf(q.id)>=0)+'">'+esc(q.n)+'</button>'}).join("")+'</div></div>'}).join("")+'</div>'+
+   (free.length?'<div><div class="lbl">Laisvas tekstas</div>'+free.map(function(f,i){return '<div class="row" style="margin-top:6px"><span class="chip"><i style="background:'+(f.t?'var(--t-'+f.t+')':'var(--line)')+'"></i>'+esc(f.free)+'</span><select data-freet="'+i+'" style="width:auto"><option value="">Tema…</option>'+THEMES.map(function(t){return '<option value="'+t.id+'"'+(f.t===t.id?' selected':'')+'>'+esc(t.name)+'</option>'}).join("")+'</select><button class="btn ghost sm danger" data-freedel="'+i+'">Šalinti</button></div>'}).join("")+'</div>':'')+
+   '<div class="row"><input type="text" id="e-free" placeholder="Kita savybė savais žodžiais" style="flex:1;min-width:180px"><button class="btn sm" data-act="addfree">Pridėti</button></div>'+
+   (ED._mode==="self"?'<label class="f">Žaidėjo žodžiai (nebūtina)<input type="text" id="e-raw" value="'+esc(ED.selfRaw||"")+'"></label>':'')+
+   '<label class="f">Trenerio pastaba<input type="text" id="e-note" value="'+esc(ED.note||"")+'" placeholder="Pvz., ką matai video, sutartas tikslas"></label>'+
+   '<div class="row" style="justify-content:space-between"><div>'+(existing?'<button class="btn ghost danger sm" data-act="del" id="del-btn">Ištrinti žaidėją</button>':'')+'</div><div class="row"><button class="btn" data-act="close">Atšaukti</button><button class="btn pri" data-act="save">Išsaugoti</button></div></div>';
+  var sc=document.getElementById("scrim");
+  if(sc){keepFields();sc.querySelector(".sheet").innerHTML=h}else sheet(h);
+}
+function keepFields(){var g=function(id){var e=document.getElementById(id);return e?e.value:null};
+  var n=g("e-name");if(n!==null)ED.name=n;var p=g("e-pos");if(p!==null)ED.pos=p;var r=g("e-raw");if(r!==null)ED.selfRaw=r;var no=g("e-note");if(no!==null)ED.note=no}
+function savePlayer(){
+  keepFields();
+  ED.name=(ED.name||"").trim();
+  if(!ED.name){toast("Įrašyk žaidėjo vardą");return}
+  var rec={name:ED.name,pos:ED.pos||"",self:ED.self,coach:ED.coach,note:ED.note||"",selfRaw:ED.selfRaw||"",updatedAt:new Date().toISOString()};
+  write(ED.id,rec).then(function(ok){if(ok){closeSheet();toast("Išsaugota: "+rec.name)}});
+}
+function write(id,rec){
+  var i=S.players.findIndex(function(x){return x.id===id});
+  var full=Object.assign({id:id},rec);
+  if(i>=0)S.players[i]=full;else S.players.push(full);
+  render();
+  if(!S.db){toast("Neišsaugota: duomenų saugykla nepasiekiama");return Promise.resolve(false)}
+  return S.db.doc("players/"+id).set(rec).then(function(){return true}).catch(function(e){toast("Nepavyko išsaugoti ("+(e&&e.code||"klaida")+")");return false});
+}
+function delPlayer(id){
+  S.players=S.players.filter(function(x){return x.id!==id});render();closeSheet();
+  if(S.db)S.db.doc("players/"+id).delete().then(function(){toast("Ištrinta")}).catch(function(){toast("Nepavyko ištrinti")});
+}
+/* ---------- įklijavimas ---------- */
+var PREV=[];
+function pasteSheet(){
+  sheet('<div class="sheet-h"><h2>Įklijuoti atsakymus</h2><button class="btn ghost sm" data-act="close">Uždaryti</button></div>'+
+   '<p class="sub">Po vieną žaidėją eilutėje: <code>Vardas: savybė, savybė</code> (tinka ir „–“, „-“). Jei žaidėjas jau yra, jo pasirinkimai atnaujinami. Trenerio savybių šis įklijavimas nekeičia.</p>'+
+   '<textarea id="p-text" placeholder="Jonas: greitis, smūgiavimas&#10;Matas – žaidimas po spaudimu ir ilgi perdavimai"></textarea>'+
+   '<div class="row"><button class="btn" data-act="parse">Peržiūrėti</button></div><div id="p-prev"></div>');
+}
+function parsePaste(txt){
+  var out=[];
+  txt.split(/\r?\n/).forEach(function(line){
+    line=line.replace(/^\s*[\d]+[.)]\s*/,"").trim();if(!line)return;
+    var m=line.match(/^([^:–\-—\t]{2,40}?)\s*[:–\-—\t]\s*(.+)$/);if(!m)return;
+    var name=m[1].trim(),rest=m[2].trim();
+    var parts=rest.split(/\s*(?:[,;\/]|\s\d[.)]\s|\sir\s|\sbei\s|\+)\s*/i).map(function(s){return s.replace(/^\d[.)]\s*/,"").trim()}).filter(function(s){return s.length>1});
+    var items=[],seen={};
+    parts.forEach(function(p){var q=match(p);if(q){if(!seen[q.id]){seen[q.id]=1;items.push(q.id)}}else items.push({free:p,t:null})});
+    out.push({name:name,raw:rest,items:items,parts:parts});
+  });
+  return out;
+}
+function showPreview(){
+  var txt=document.getElementById("p-text").value;PREV=parsePaste(txt);
+  var el=document.getElementById("p-prev");
+  if(!PREV.length){el.innerHTML='<div class="note">Neradau eilučių formatu <b>Vardas: savybės</b>. Patikrink, ar po vardo yra dvitaškis ar brūkšnys.</div>';return}
+  el.innerHTML='<div class="scroll"><table class="prev"><thead><tr><th>Žaidėjas</th><th>Atpažinta</th></tr></thead><tbody>'+PREV.map(function(r){
+    var ex=realPlayers().some(function(p){return norm(p.name)===norm(r.name)});
+    return '<tr><td><b>'+esc(r.name)+'</b>'+(ex?'<div class="sub">atnaujinamas</div>':'<div class="sub">naujas</div>')+'</td><td><div class="chips">'+r.items.map(function(i){return chip(i,false)}).join("")+'</div></td></tr>'}).join("")+
+    '</tbody></table></div><p class="sub" style="margin-top:6px">Pilka spalva = neatpažinta, liks kaip tekstas; temą galėsi priskirti žaidėjo kortelėje.</p><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn pri" data-act="importp">Išsaugoti '+PREV.length+' žaidėj.</button></div>';
+}
+function importPreview(){
+  var chain=Promise.resolve(true),n=0;
+  PREV.forEach(function(r){
+    var ex=realPlayers().filter(function(p){return norm(p.name)===norm(r.name)})[0];
+    var id=ex?ex.id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    var rec={name:ex?ex.name:r.name,pos:ex?ex.pos||"":"",self:r.items,coach:ex?ex.coach||[]:[],note:ex?ex.note||"":"",selfRaw:r.raw,updatedAt:new Date().toISOString()};
+    chain=chain.then(function(){return write(id,rec).then(function(ok){if(ok)n++})});
+  });
+  chain.then(function(){closeSheet();toast("Išsaugota žaidėjų: "+n)});
+}
+/* ---------- žaidėjo planas ---------- */
+function planText(p){
+  var lines=["VFA · individualus planas, tarpsezonis 2026/27",p.name+(p.pos?" ("+p.pos+")":""),""];
+  function blk(title,arr){if(!arr||!arr.length)return;lines.push(title);arr.forEach(function(it){
+    var q=typeof it==="string"?QI[it]:null;lines.push("• "+itemName(it)+(q?"\n   Pratimai: "+q.d.join("; ")+"\n   Matuojame: "+q.k:""))});lines.push("")}
+  blk("Tavo pasirinktos savybės:",p.self);blk("Trenerio pridėta:",p.coach);
+  if(p.note)lines.push("Pastaba: "+p.note,"");
+  lines.push("Ar šiandien pasiekei viską, ką galėjai?");
+  return lines.join("\n");
+}
+function planSheet(id){
+  var p=realPlayers().filter(function(x){return x.id===id})[0];if(!p)return;
+  var items=(p.self||[]).map(function(i){return{i:i,c:false}}).concat((p.coach||[]).map(function(i){return{i:i,c:true}}));
+  sheet('<div class="sheet-h"><h2>'+esc(p.name)+' · planas</h2><button class="btn ghost sm" data-act="close">Uždaryti</button></div>'+
+   items.map(function(x){var q=typeof x.i==="string"?QI[x.i]:null,t=themeOf(x.i);return '<div class="station" style="--c:var(--t-'+(t||"men")+')"><b>'+esc(itemName(x.i))+(x.c?' · treneris':' · žaidėjas')+'</b>'+(t?'<span class="sub">'+esc(TH[t].name)+' · '+esc(TH[t].days.join(", "))+'</span>':'')+(q?'<ul class="drills">'+q.d.map(function(d){return '<li>'+esc(d)+'</li>'}).join("")+'</ul><span class="sub">Matuojame: '+esc(q.k)+'</span>':'<span class="sub">Laisvas tekstas: priskirk temą, kad gautum pratimus.</span>')+'</div>'}).join("")+
+   (function(){var w=workFor(p.id);return '<div><div class="lbl" style="margin-bottom:6px">Atliktas darbas · '+w.length+'</div>'+(w.length?w.map(function(x){var t=x.theme||themeOf((x.q||[])[0]||"");return '<div class="station" style="--c:var(--t-'+esc(t||"men")+')"><b>'+esc(fmt(parseD(x.date)))+' · '+esc(x.title)+'</b>'+(x.desc?'<span class="sub">'+esc(x.desc)+'</span>':'')+(x.img&&/^(\/_blob\/|https:\/\/)/.test(x.img)?'<img src="'+esc(x.img)+'" alt="Pratimo schema: '+esc(x.title)+'" loading="lazy" style="border-radius:8px;margin-top:6px;width:100%">':'')+'</div>'}).join(""):'<p class="sub">Dar neįrašyta. Atsiųsk Claude, ką darėte, ir jis priskirs.</p>')+'</div>'})()+
+   '<textarea id="plan-txt" readonly style="min-height:120px">'+esc(planText(p))+'</textarea>'+
+   '<div class="row" style="justify-content:flex-end"><button class="btn pri" data-act="copyplan">Kopijuoti žaidėjui</button></div>');
+}
+function copy(text,ok){
+  var done=function(){toast(ok)};
+  try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+  function fallback(){var t=document.getElementById("plan-txt")||document.createElement("textarea");if(!t.parentNode){t.value=text;document.body.appendChild(t)}t.select();toast("Pažymėta: kopijuok ranka")}
+}
+var ASK="Labas! Tarpsezonyje dirbsime individualiai. Parašyk 2 savybes, kurias pats labiausiai nori patobulinti (pvz., žaidimas po spaudimu, smūgiavimas, 1v1, greitis, skenavimas). Formatas: Vardas: savybė, savybė. Ačiū!";
+
+/* ===================== Įvykiai ===================== */
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-tab]");if(b){S.tab=b.dataset.tab;try{history.replaceState(null,"","#"+S.tab)}catch(x){}render();window.scrollTo(0,0);return}
+  var a=e.target.closest("[data-act]");
+  if(a){var act=a.dataset.act;
+    if(act==="add")return editPlayer(null);
+    if(act==="edit")return editPlayer(a.dataset.id);
+    if(act==="plan")return planSheet(a.dataset.id);
+    if(act==="paste")return pasteSheet();
+    if(act==="parse")return showPreview();
+    if(act==="importp")return importPreview();
+    if(act==="close")return closeSheet();
+    if(act==="save")return savePlayer();
+    if(act==="del"){if(a.dataset.confirm){return delPlayer(ED.id)}a.dataset.confirm="1";a.textContent="Tikrai ištrinti? Spausk dar kartą";return}
+    if(act==="addfree"){var v=document.getElementById("e-free").value.trim();if(!v)return;var q=match(v);keepFields();
+      if(q&&ED[ED._mode].indexOf(q.id)<0){ED[ED._mode].push(q.id);toast("Atpažinta: "+q.n)}else if(!q){ED[ED._mode].push({free:v,t:null})}
+      return drawEditor(realPlayers().some(function(x){return x.id===ED.id}))}
+    if(act==="copyplan"){return copy(document.getElementById("plan-txt").value,"Nukopijuota")}
+    if(act==="askcopy"){return copy(ASK,"Klausimas nukopijuotas")}
+  }
+  var o=e.target.closest("[data-q]");if(o&&ED){keepFields();var arr=ED[ED._mode],id=o.dataset.q,k=arr.indexOf(id);if(k>=0)arr.splice(k,1);else arr.push(id);return drawEditor(realPlayers().some(function(x){return x.id===ED.id}))}
+  var md=e.target.closest("[data-mode]");if(md&&ED){keepFields();ED._mode=md.dataset.mode;return drawEditor(realPlayers().some(function(x){return x.id===ED.id}))}
+  var fd=e.target.closest("[data-freedel]");if(fd&&ED){keepFields();var fr=ED[ED._mode].filter(function(i){return typeof i!=="string"})[+fd.dataset.freedel];ED[ED._mode].splice(ED[ED._mode].indexOf(fr),1);return drawEditor(true)}
+  var wk=e.target.closest("[data-wk]");if(wk){var n=weeks().length;S.week=(S.week+ +wk.dataset.wk+n)%n;return render()}
+  var gw=e.target.closest("[data-goweek]");if(gw){S.week=+gw.dataset.goweek;render();window.scrollTo(0,0);return}
+  var ss=e.target.closest("[data-sess]");if(ss){S.settings.sessions=+ss.dataset.sess;saveSettings();return render()}
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="f-start"&&e.target.value){S.settings.start=e.target.value;S.week=0;saveSettings();render()}
+  if(e.target.dataset&&e.target.dataset.freet!=null&&ED){keepFields();var fr=ED[ED._mode].filter(function(i){return typeof i!=="string"})[+e.target.dataset.freet];fr.t=e.target.value||null;drawEditor(true)}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+function saveSettings(){if(S.db)S.db.doc("settings/plan").set({start:S.settings.start,sessions:S.settings.sessions}).catch(function(){})}
+
+/* ===================== Paleidimas ===================== */
+(function(){
+  var h=(location.hash||"").slice(1);if(TABS.some(function(t){return t[0]===h}))S.tab=h;
+  render();
+  var st=document.getElementById("status");
+  var timer=setTimeout(function(){st.textContent="Duomenų saugykla dar neatsako. Rodomi paskutiniai matyti duomenys arba pavyzdys.";st.className="status err"},10000);
+  if(!window.claude||!window.claude.use){clearTimeout(timer);st.textContent="Atidaryk puslapį Claude programoje, kad galėtum išsaugoti žaidėjus.";return}
+  claude.use("db").then(function(db){
+    if(!db){clearTimeout(timer);st.textContent="Išsaugojimas nepasiekiamas: prisijunk prie Claude paskyros.";st.className="status err";return}
+    S.db=db;
+    db.doc("settings/plan").get().then(function(s){if(s.exists){var d=s.data();S.settings={start:d.start||S.settings.start,sessions:d.sessions||S.settings.sessions};render()}}).catch(function(){});
+    db.collection("work").onSnapshot(function(qs){S.work=qs.docs.map(function(d){return Object.assign({id:d.id},JSON.parse(JSON.stringify(d.data())))});if(!document.getElementById("scrim"))render()},function(){});
+    db.doc("team/priorities").onSnapshot(function(d){S.team=(d.exists&&d.data().items)?JSON.parse(JSON.stringify(d.data().items)):[];if(!document.getElementById("scrim"))render()},function(){});
+    db.collection("players").onSnapshot(function(qs){
+      if(!qs.metadata.fromCache){clearTimeout(timer)}
+      S.players=qs.docs.map(function(d){return Object.assign({id:d.id},JSON.parse(JSON.stringify(d.data())))});
+      S.live=true;st.textContent="Išsaugota debesyje · "+S.players.length+" žaid.";st.className="status";
+      if(!document.getElementById("scrim"))render();else stats();
+    },function(e){clearTimeout(timer);st.textContent="Nepavyko pasiekti duomenų ("+(e&&e.code||"klaida")+"). Atnaujink puslapį vėliau.";st.className="status err"});
+  });
+})();
+</script>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirmosios komandos matrica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a head coach, calm and exact
+   IDEA the magnetic tactics board in the dressing room: a pitch with name magnets stacked under each position
+   PICTURE the pitch itself, full width, slots per position with depth-ordered player magnets
+   COLOUR deep club green band, pitch green field, white magnets; amber for doubt, blue for trial, rose for targets, red for gaps
+   TYPE Barlow Condensed for title and position codes + Inter for names
+   LAYOUT laptop: band on top, pitch left, side panel right (statuses, unassigned, gaps); phone: band, pitch, panel stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07120c);--ink:light-dark(#0e1a13,#e8f1ea);--mute:light-dark(#55635a,#93a69a);--band:light-dark(#0c3b24,#0a2618);--line:light-dark(#dfe6e1,#1f3328);--panel:light-dark(#f4f7f5,#0e1d15);--chip:light-dark(#ffffff,#13241a);--grass:#2f8a4f;--grass2:#2a7f48;--core:#1f9d55;--q:#f59e0b;--trial:#2f7de1;--target:#d6336c;--out:#8a8f98;--inj:#c2410c;--summer:#0e9f9a;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{background:var(--band);color:#fff;padding:22px max(4vw,16px) 20px}
+.bin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(32px,4.4vw,48px)/1.02 "Barlow Condensed",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.sub{color:#b9d7c4;margin-top:6px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:#cfe5d7;padding:0 14px;height:38px;border-radius:8px;cursor:pointer;font:700 17px "Barlow Condensed",Inter,sans-serif}
+.seg button[aria-pressed=true]{background:#fff;color:#0c3b24}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.btn.pri{background:#fff;color:#0c3b24;border-color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.seg button:focus-visible,.chip:focus-visible,.pill:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.sync{font-size:13px;color:#b9d7c4;width:100%;max-width:1240px;margin:8px auto 0}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;gap:18px}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.side{position:sticky;top:12px}}
+.pitch{position:relative;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(180deg,var(--grass) 0 64px,var(--grass2) 64px 128px);padding:16px 12px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.mk{position:absolute;border:2px solid rgba(255,255,255,.45);pointer-events:none}
+.mk.half{left:0;right:0;top:50%;border-width:2px 0 0}
+.mk.circ{left:50%;top:50%;width:150px;height:150px;border-radius:50%;transform:translate(-50%,-50%)}
+.mk.box1{left:22%;right:22%;top:-2px;height:15%;border-top:0}
+.mk.box2{left:22%;right:22%;bottom:-2px;height:15%;border-bottom:0}
+.rows{position:relative;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,230px));justify-content:center;gap:8px}
+.slot{background:rgba(5,35,18,.42);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:7px;min-height:88px;display:flex;flex-direction:column;gap:6px;transition:background .15s,border-color .15s}
+.slot.hot,.pool.hot{background:rgba(255,255,255,.22);border-color:#fff}
+.sh{display:flex;align-items:center;gap:6px;color:#fff;padding:0 3px}
+.sh b{font:700 19px/1 "Barlow Condensed",Inter,sans-serif}
+.sh span{font-size:12px;color:#d4eadc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.cov{width:10px;height:10px;border-radius:50%;flex:none;margin-left:auto;box-shadow:0 0 0 2px rgba(0,0,0,.2)}
+.cov.ok{background:#7ee2a1}.cov.thin{background:var(--q)}.cov.none{background:var(--bad)}
+.list{display:flex;flex-direction:column;gap:5px;min-height:34px}
+.chip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:9px;padding:6px 9px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgba(0,0,0,.12);min-height:44px}
+.chip .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Inter,sans-serif;color:#fff;background:var(--c)}
+.chip .n{font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.chip .m{grid-column:2;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.no{font:700 15px/1 "Barlow Condensed",Inter,sans-serif;color:var(--mute);margin-right:5px}
+.chip.st-target{border-style:dashed;border-color:var(--target)}
+.chip.st-out .n{text-decoration:line-through;opacity:.6}
+.chip.st-q{border-color:var(--q)}
+.chip.st-inj{border-color:var(--inj)}
+.chip.st-summer{border-color:var(--summer)}
+.chip.dim{opacity:.28}
+.chip.src{opacity:.25}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 12px 28px rgba(0,0,0,.35);transform-origin:0 0;cursor:grabbing}
+.ph{height:6px;border-radius:3px;background:#ffd166}
+.s-short{display:none}
+.empty{font-size:12px;color:#cfe5d7;padding:2px 4px;font-style:italic}
+.side{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font:700 21px/1.1 "Barlow Condensed",Inter,sans-serif;margin:0 0 4px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.pill{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);cursor:pointer;text-align:left}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.pill b{margin-left:auto;font-variant-numeric:tabular-nums}
+.pill[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill.hot{background:var(--c);color:#fff}
+.pool{background:light-dark(#e6ede8,#0b1810);border:1px dashed var(--mute);border-radius:12px;padding:8px;min-height:80px}
+.pool .empty{color:var(--mute)}
+.gaps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.gaps li{display:flex;align-items:center;gap:8px;font-size:14px}
+.gaps li i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.gaps li span{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.foot{font-size:12px;color:var(--mute);margin:0}
+.lb{display:flex;gap:8px}
+.lb .btn{color:var(--ink);border-color:var(--line);background:var(--chip);flex:1}
+.ov{position:fixed;inset:0;background:rgba(3,12,7,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:16px}
+.ov.on{display:flex}
+@media(min-width:600px){.ov{align-items:center}}
+.dlg{background:var(--bg);color:var(--ink);border-radius:16px;width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto;padding:18px;display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.dlg h2{font:700 26px/1 "Barlow Condensed",Inter,sans-serif;margin:0}
+.f{display:grid;gap:4px}
+.f label{font-size:13px;color:var(--mute);font-weight:500}
+.f input,.f select,.f textarea{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);min-height:44px}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stp{display:flex;flex-wrap:wrap;gap:6px}
+.stp button{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:flex;gap:6px;align-items:center}
+.stp button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stp button[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.act .btn{color:var(--ink);border-color:var(--line)}
+.act .btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.act .del{margin-right:auto;color:var(--bad);border-color:transparent}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:70}
+.toast.on{opacity:1}
+@media(max-width:700px){.sh span{display:none}.s-full{display:none}.s-short{display:inline}.chip{padding:5px 7px;gap:0 6px}.chip .d{width:18px;height:18px;font-size:11px}.chip .m{display:none}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.slot{flex:1 1 calc(50% - 6px);max-width:calc(50% - 3px)}.row .slot:only-child{max-width:70%}.chip .d{display:none}.chip{grid-template-columns:minmax(0,1fr);min-height:40px;border-left:4px solid var(--c)}.pitch{padding:12px 6px}.slot{padding:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="bin">
+    <div>
+      <h1>Pirmosios komandos matrica 2027</h1>
+      <div class="sub">VFA · LFF I lyga · tempk žaidėją į poziciją, eilės tvarka = gylis</div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Sistema">
+        <button id="f433" data-f="433" aria-pressed="true">1-4-3-3</button>
+        <button id="f352" data-f="352" aria-pressed="false">1-3-5-2</button>
+      </div>
+      <button class="btn" id="undo" disabled>Atšaukti</button>
+      <button class="btn pri" id="add">+ Žaidėjas</button>
+    </div>
+  </div>
+  <div class="sync" id="sync">Kraunama…</div>
+</header>
+
+<main class="wrap">
+  <section class="pitch" aria-label="Aikštė">
+    <div class="mk half"></div><div class="mk circ"></div><div class="mk box1"></div><div class="mk box2"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+  <aside class="side">
+    <div class="card">
+      <h2>Statusai</h2>
+      <p class="hint">Paspausk, kad paryškintum. Nutempk žaidėją ant statuso, kad jį pakeistum.</p>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="card">
+      <h2>Be pozicijos</h2>
+      <p class="hint">Peržiūrimi, taikiniai ir kiti, dar nepriskirti pozicijai.</p>
+      <div class="pool list" id="pool" data-zone=""></div>
+    </div>
+    <div class="card">
+      <h2>Silpnos vietos</h2>
+      <p class="hint">Pilna pozicija = 2 tvirti žaidėjai. „Ant klaustuko“, trauma, išeina vasarą ir peržiūra skaičiuojami po pusę.</p>
+      <ul class="gaps" id="gaps"></ul>
+    </div>
+    <div class="lb"><button class="btn" id="copy">Kopijuoti sąrašą</button></div>
+    <p class="foot">Žaidėjai iš sąrašo (2026-12-03), IDP ir peržiūrų. Pozicijos naujiems žaidėjams dar nepriskirtos: jie laukia skiltyje „Be pozicijos“.</p>
+  </aside>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <form class="dlg" id="form">
+    <h2 id="dt">Žaidėjas</h2>
+    <div class="f"><label for="fn">Vardas, pavardė</label><input id="fn" required autocomplete="off"></div>
+    <div class="two">
+      <div class="f"><label for="fnum">Numeris</label><input id="fnum" inputmode="numeric" maxlength="3" placeholder="10"></div>
+      <div class="f"><label for="fb">Gimimo metai</label><input id="fb" inputmode="numeric" maxlength="4" placeholder="2004"></div>
+      <div class="f"><label for="ff">Koja</label><select id="ff"><option value="">–</option><option value="D">Dešinė</option><option value="K">Kairė</option><option value="A">Abi</option></select></div>
+    </div>
+    <div class="f"><label>Statusas</label><div class="stp" id="fs"></div></div>
+    <div class="f"><label for="fp">Pozicija (<span id="fpf">1-4-3-3</span>)</label><select id="fp"></select></div>
+    <div class="f"><label for="fo">Pastaba</label><textarea id="fo" rows="3" placeholder="Kitos pozicijos, sutartis, sveikata…"></textarea></div>
+    <div class="act">
+      <button type="button" class="btn del" id="fdel">Ištrinti</button>
+      <button type="button" class="btn" id="fcancel">Atšaukti</button>
+      <button type="submit" class="btn pri">Išsaugoti</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const ST={core:{l:'Tvirtas',c:'var(--core)',w:1},q:{l:'Ant klaustuko',c:'var(--q)',w:.5},inj:{l:'Trauma',c:'var(--inj)',w:.5},summer:{l:'Išeina vasarą',c:'var(--summer)',w:.5},trial:{l:'Peržiūra',c:'var(--trial)',w:.5},target:{l:'Taikinys',c:'var(--target)',w:0},out:{l:'Išeina',c:'var(--out)',w:0}};
+const F={
+ '433':{name:'1-4-3-3',rows:[[['lw','LW','Kairysis kraštas'],['st','ST','Centro puolėjas'],['rw','RW','Dešinysis kraštas']],[['lcm','8','Kairysis vidurio'],['rcm','8','Dešinysis vidurio']],[['dm','6','Atraminis']],[['lb','LB','Kairysis gynėjas'],['lcb','LCB','Kairysis centro'],['rcb','RCB','Dešinysis centro'],['rb','RB','Dešinysis gynėjas']],[['gk','GK','Vartininkas']]]},
+ '352':{name:'1-3-5-2',rows:[[['ls','LS','Kairysis puolėjas'],['rs','RS','Dešinysis puolėjas']],[['lcm','8','Kairysis vidurio'],['rcm','8','Dešinysis vidurio']],[['lwb','LWB','Kairysis kraštas'],['dm','6','Atraminis'],['rwb','RWB','Dešinysis kraštas']],[['lcb','LCB','Kairysis centro'],['cb','CB','Centrinis'],['rcb','RCB','Dešinysis centro']],[['gk','GK','Vartininkas']]]}
+};
+const MAP={'352':{gk:'gk',lb:'lwb',rb:'rwb',lcb:'lcb',rcb:'rcb',dm:'dm',lcm:'lcm',rcm:'rcm',lw:'ls',st:'ls',rw:'rs'},'433':{gk:'gk',lwb:'lb',rwb:'rb',lcb:'lcb',cb:'rcb',rcb:'rcb',dm:'dm',lcm:'lcm',rcm:'rcm',ls:'st',rs:'st'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const other=f=>f==='433'?'352':'433';
+let P=new Map(),fm='433',focus=null,db=null,mode='wait',undoStack=[],pendingRender=false,drag=null,editId=null,chains={},saving=0,failed=false;
+try{const s=localStorage.getItem('vfa-matrica-f');if(F[s])fm=s}catch(e){}
+
+const at=(p,f)=>{if(p['at'+f]!==undefined)return p['at'+f]||'';const o=p['at'+other(f)];return o?(MAP[f][o]||''):''};
+const ord=(p,f)=>{const v=p['ord'+f];return typeof v==='number'?v:(typeof p['ord'+other(f)]==='number'?p['ord'+other(f)]:99)};
+const inZone=(z,f=fm)=>[...P.values()].filter(p=>at(p,f)===z).sort((a,b)=>ord(a,f)-ord(b,f)||String(a.name).localeCompare(String(b.name),'lt'));
+const slots=f=>F[f].rows.flat();
+const stOf=p=>ST[p.status]?p.status:'core';
+const surname=n=>{const w=String(n||'').replace(/\(.*?\)/g,'').trim().split(/\s+/);return w.length>1?w[w.length-1]:w[0]||'?'};
+const score=z=>inZone(z).reduce((s,p)=>s+ST[stOf(p)].w,0);
+
+function chip(p,i,z){const s=stOf(p);const meta=[ST[s].l,p.born?String(p.born):'',p.foot?({D:'dešinė',K:'kairė',A:'abi kojos'}[p.foot]||''):''].filter(Boolean).join(' · ');
+ const d=s==='q'?'?':s==='inj'?'+':(z?String(i+1):'•');
+ return `<button class="chip st-${s}${focus&&focus!==s?' dim':''}" data-id="${esc(p.id)}" style="--c:${ST[s].c}" title="${esc(p.name)}${p.note?' – '+esc(p.note):''}"><span class="d">${d}</span><span class="n">${p.num?`<span class="no">${esc(p.num)}</span>`:''}<span class="s-full">${esc(p.name)}</span><span class="s-short">${esc(surname(p.name))}</span></span><span class="m">${esc(meta)}</span></button>`}
+
+function covClass(z){const v=score(z);return v>=2?'ok':v>=1?'thin':'none'}
+function render(){
+ if(drag&&drag.active){pendingRender=true;return}
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fm));
+ $('rows').innerHTML=F[fm].rows.map(r=>`<div class="row" style="--n:${r.length}">${r.map(([id,code,name])=>{const ps=inZone(id);const c=covClass(id);return `<div class="slot" data-zone="${id}"><div class="sh"><b>${code}</b><span>${name}</span><i class="cov ${c}" title="${c==='ok'?'Pilna':c==='thin'?'Plona':'Trūksta'}"></i></div><div class="list">${ps.map((p,i)=>chip(p,i,id)).join('')||'<div class="empty">Tuščia</div>'}</div></div>`}).join('')}</div>`).join('');
+ const pool=inZone('');
+ $('pool').innerHTML=pool.map((p,i)=>chip(p,i,'')).join('')||'<div class="empty">Visi žaidėjai priskirti pozicijoms.</div>';
+ const cnt={};P.forEach(p=>{const s=stOf(p);cnt[s]=(cnt[s]||0)+1});
+ $('pills').innerHTML=Object.entries(ST).map(([k,v])=>`<button class="pill" data-status="${k}" style="--c:${v.c}" aria-pressed="${focus===k}"><i></i>${v.l}<b>${cnt[k]||0}</b></button>`).join('');
+ const g=slots(fm).map(([id,code,name])=>({code,name,v:score(id)})).filter(x=>x.v<2).sort((a,b)=>a.v-b.v);
+ $('gaps').innerHTML=g.length?g.map(x=>`<li style="--c:${x.v<1?'var(--bad)':'var(--q)'}"><i></i><b>${x.code}</b>&nbsp;${x.name}<span>${x.v===0?'nėra':String(x.v).replace('.',',')+' iš 2'}</span></li>`).join(''):'<li>Visos pozicijos turi pilną gylį.</li>';
+ $('undo').disabled=!undoStack.length;
+ if(mode!=='wait'&&!P.size)$('pool').innerHTML='<div class="empty">Žaidėjų dar nėra. Spausk „+ Žaidėjas“.</div>';
+}
+
+function syncText(){const el=$('sync');const n=P.size;
+ if(mode==='wait'){el.textContent='Kraunama…';return}
+ const base=`${n} žaidėjai · sistema ${F[fm].name}`;
+ if(failed)el.textContent=base+' · nepavyko išsaugoti paskutinio pakeitimo';
+ else if(saving)el.textContent=base+' · saugoma…';
+ else if(mode==='local')el.textContent=base+' · saugoma tik šioje naršyklėje';
+ else if(mode==='late')el.textContent=base+' · duomenys dar nepasiekti, gali būti pasenę';
+ else el.textContent=base+' · išsaugota';}
+
+function clean(p){const o={};for(const k of['name','num','born','foot','status','note','at433','at352','ord433','ord352'])if(p[k]!==undefined&&p[k]!==null)o[k]=p[k];o.updatedAt=new Date().toISOString();return o}
+function persistLocal(){try{localStorage.setItem('vfa-matrica',JSON.stringify([...P.values()]))}catch(e){}}
+function save(p){if(mode==='local'||!db){persistLocal();return}
+ saving++;syncText();const ref=db.collection('players').doc(p.id);const body=clean(p);
+ chains[p.id]=(chains[p.id]||Promise.resolve()).then(()=>ref.set(body)).then(()=>{failed=false},()=>{failed=true}).finally(()=>{saving--;syncText()})}
+function remove(id){if(mode==='local'||!db){persistLocal();return}
+ chains[id]=(chains[id]||Promise.resolve()).then(()=>db.collection('players').doc(id).delete()).catch(()=>{failed=true;syncText()})}
+function snap(ids){undoStack.push(ids.map(id=>[id,P.has(id)?{...P.get(id)}:null]));if(undoStack.length>30)undoStack.shift()}
+function freeze(p){for(const f of['433','352']){p['at'+f]=at(p,f);p['ord'+f]=ord(p,f)}}
+
+function move(id,zone,idx){const p=P.get(id);if(!p)return;
+ const from=at(p,fm);const list=inZone(zone).filter(x=>x.id!==id);list.splice(idx,0,p);
+ const src=from!==zone?inZone(from).filter(x=>x.id!==id):[];
+ const touched=[...new Set([...list,...src].map(x=>x.id))];snap(touched);
+ const before=new Map(touched.map(t=>[t,JSON.stringify(P.get(t))]));
+ touched.forEach(t=>freeze(P.get(t)));
+ p['at'+fm]=zone;list.forEach((x,i)=>x['ord'+fm]=i);src.forEach((x,i)=>x['ord'+fm]=i);
+ touched.forEach(t=>{if(JSON.stringify(P.get(t))!==before.get(t))save(P.get(t))});render()}
+function setStatus(id,s){const p=P.get(id);if(!p||stOf(p)===s)return;snap([id]);p.status=s;save(p);render();toast(`${p.name}: ${ST[s].l.toLowerCase()}`)}
+
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* drag */
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||e.button!==0)return;const r=c.getBoundingClientRect();drag={id:c.dataset.id,el:c,x0:e.clientX,y0:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,w:r.width,active:false,pid:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pid)return;
+ if(!drag.active){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;drag.active=true;const g=drag.el.cloneNode(true);g.classList.add('ghost');g.style.width=drag.w+'px';document.body.appendChild(g);drag.g=g;drag.el.classList.add('src');drag.ph=document.createElement('div');drag.ph.className='ph'}
+ e.preventDefault();drag.g.style.transform=`translate(${e.clientX-drag.ox}px,${e.clientY-drag.oy}px) rotate(-2deg)`;
+ if(e.clientY<50)window.scrollBy(0,-14);else if(e.clientY>innerHeight-50)window.scrollBy(0,14);
+ const t=document.elementFromPoint(e.clientX,e.clientY);document.querySelectorAll('.hot').forEach(h=>h.classList.remove('hot'));
+ const pill=t&&t.closest('[data-status]');const z=t&&t.closest('[data-zone]');drag.ph.remove();drag.target=null;
+ if(pill){pill.classList.add('hot');drag.target={status:pill.dataset.status};return}
+ if(z){z.classList.add('hot');const list=z.classList.contains('list')?z:z.querySelector('.list');const cs=[...list.querySelectorAll('.chip:not(.src)')];let i=cs.findIndex(c=>{const r=c.getBoundingClientRect();return e.clientY<r.top+r.height/2});if(i<0)i=cs.length;
+  if(cs[i])list.insertBefore(drag.ph,cs[i]);else list.appendChild(drag.ph);drag.target={zone:z.dataset.zone,idx:i}}},{passive:false});
+function endDrag(e,cancel){if(!drag||(e&&e.pointerId!==drag.pid))return;const d=drag;drag=null;
+ if(!d.active){if(!cancel)openEdit(d.id);return}
+ d.g.remove();d.ph.remove();d.el.classList.remove('src');document.querySelectorAll('.hot').forEach(h=>h.classList.remove('hot'));
+ if(!cancel&&d.target){if(d.target.status)setStatus(d.id,d.target.status);else move(d.id,d.target.zone,d.target.idx)}
+ if(pendingRender){pendingRender=false;render()}}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c&&e.detail===0)openEdit(c.dataset.id);
+ const pill=e.target.closest('.pill');if(pill){focus=focus===pill.dataset.status?null:pill.dataset.status;render()}});
+
+/* editor */
+let selSt='core',delArm=false;
+function stPick(){$('fs').innerHTML=Object.entries(ST).map(([k,v])=>`<button type="button" data-s="${k}" style="--c:${v.c}" aria-pressed="${k===selSt}"><i></i>${v.l}</button>`).join('')}
+$('fs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){selSt=b.dataset.s;stPick()}});
+function openEdit(id){editId=id||null;const p=id?P.get(id):{};if(id&&!p)return;delArm=false;
+ $('dt').textContent=id?'Redaguoti žaidėją':'Naujas žaidėjas';$('fn').value=p.name||'';$('fnum').value=p.num||'';$('fb').value=p.born||'';$('ff').value=p.foot||'';$('fo').value=p.note||'';
+ selSt=id?stOf(p):'trial';stPick();$('fpf').textContent=F[fm].name;
+ $('fp').innerHTML='<option value="">Be pozicijos</option>'+slots(fm).map(([s,c,n])=>`<option value="${s}">${c} · ${n}</option>`).join('');$('fp').value=id?at(p,fm):'';
+ $('fdel').style.display=id?'':'none';$('fdel').textContent='Ištrinti';$('ov').classList.add('on');setTimeout(()=>$('fn').focus(),30)}
+function closeEdit(){$('ov').classList.remove('on');editId=null}
+$('fcancel').onclick=closeEdit;
+$('ov').addEventListener('pointerdown',e=>{if(e.target===$('ov'))closeEdit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ov').classList.contains('on'))closeEdit()});
+$('fdel').onclick=()=>{if(!editId)return;if(!delArm){delArm=true;$('fdel').textContent='Tikrai ištrinti?';return}
+ snap([editId]);const n=P.get(editId).name;P.delete(editId);remove(editId);closeEdit();render();syncText();toast(`${n} ištrintas`)};
+$('form').addEventListener('submit',e=>{e.preventDefault();const name=$('fn').value.trim();if(!name)return;
+ let p=editId?P.get(editId):null;const isNew=!p;
+ if(isNew){const id=name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'-'+Date.now().toString(36).slice(-4);p={id};snap([id])}else{snap([p.id]);freeze(p)}
+ const by=parseInt($('fb').value,10);p.name=name;p.num=$('fnum').value.trim().replace(/\D/g,'')||null;p.born=by>1950&&by<2030?by:null;p.foot=$('ff').value||null;p.note=$('fo').value.trim()||null;p.status=selSt;
+ const z=$('fp').value;P.set(p.id,p);closeEdit();
+ if(isNew||at(p,fm)!==z){if(isNew){p['at'+fm]='';p['ord'+fm]=99}move(p.id,z,inZone(z).filter(x=>x.id!==p.id).length);undoStack.splice(-2,2,[...undoStack.slice(-2)].flat())}else{save(p);render()}
+ syncText()});
+
+$('undo').onclick=()=>{const u=undoStack.pop();if(!u)return;const seen=new Set();
+ u.forEach(([id,old])=>{if(seen.has(id))return;seen.add(id);if(old){P.set(id,old);save(old)}else{P.delete(id);remove(id)}});render();syncText();toast('Atšaukta')};
+$('add').onclick=()=>openEdit(null);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{fm=b.dataset.f;try{localStorage.setItem('vfa-matrica-f',fm)}catch(e){}render();syncText()});
+$('copy').onclick=()=>{const L=[`Pirmoji komanda 2027 · ${F[fm].name}`];
+ slots(fm).forEach(([id,code])=>{const ps=inZone(id);L.push(`${code}: `+(ps.length?ps.map((p,i)=>`${i+1}. ${p.num?'#'+p.num+' ':''}${p.name}${stOf(p)!=='core'?' ('+ST[stOf(p)].l.toLowerCase()+')':''}`).join(', '):'–'))});
+ const pool=inZone('');if(pool.length)L.push('Be pozicijos: '+pool.map(p=>`${p.name} (${ST[stOf(p)].l.toLowerCase()})`).join(', '));
+ const txt=L.join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Sąrašas nukopijuotas'),()=>toast('Nepavyko nukopijuoti'))};
+
+/* data */
+render();
+function useLocal(){mode='local';try{const a=JSON.parse(localStorage.getItem('vfa-matrica')||'[]');a.forEach(p=>p&&p.id&&P.set(p.id,p))}catch(e){}if(!P.size)mode='local';render();syncText()}
+(async()=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){}
+ if(!d){useLocal();return}db=d;
+ const timer=setTimeout(()=>{if(mode==='wait'){mode='late';render();syncText()}},10000);
+ db.collection('players').onSnapshot(s=>{const m=new Map();s.docs.forEach(x=>{const v=x.data();if(v&&typeof v.name==='string')m.set(x.id,{...v,id:x.id})});P=m;
+  if(!s.metadata.fromCache){clearTimeout(timer);mode=P.size?'db':'empty';if(mode==='empty')mode='db'}else if(mode==='wait')mode='late';render();syncText()},
+  err=>{clearTimeout(timer);mode='late';failed=true;render();syncText()})})();
+}
+</script>
+</body>
+</html>

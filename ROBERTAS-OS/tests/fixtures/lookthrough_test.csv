@@ -1,0 +1,3 @@
+fund_id,underlying_id,weight
+TEST_WORLD,TEST_CHIP,0.05
+TEST_WORLD,OTHER_CO,0.95

@@ -1,0 +1,73 @@
+{
+ "_note": "VISOS ribos yra audito siūlymai (09_PORTFOLIO_RISK_FRAMEWORK.md G1–G13), NEPATVIRTINTI. approved=true nustatomas tik Robertui raštu patvirtinus ir įrašius į 08_DECISION_LOG.md.",
+ "max_data_age_days": 7,
+ "rules": [
+  {
+   "id": "G2",
+   "metric": "weights.single_equity",
+   "op": "<=",
+   "threshold": 0.08,
+   "approved": true,
+   "action": "pozicijos peržiūra, nauji pirkimai stabdomi"
+  },
+  {
+   "id": "G3",
+   "metric": "single_equities_share",
+   "op": "<=",
+   "threshold": 0.3,
+   "approved": true,
+   "action": "perbalansavimo peržiūra"
+  },
+  {
+   "id": "G4",
+   "metric": "speculative_share",
+   "op": "<=",
+   "threshold": 0.1,
+   "approved": true,
+   "action": "peržiūra"
+  },
+  {
+   "id": "G6",
+   "metric": "weights.currency.USD",
+   "op": "<=",
+   "threshold": 0.6,
+   "approved": true,
+   "action": "informacinė peržiūra"
+  },
+  {
+   "id": "G7",
+   "metric": "current_drawdown",
+   "op": ">=",
+   "threshold": -0.15,
+   "approved": true,
+   "action": "IPS peržiūra po cooling-off; jokių automatinių pardavimų"
+  }
+ ],
+ "stress_scenarios": [
+  {
+   "name": "Platus akcijų kritimas -34% (2020-03 tipo)",
+   "shocks": {
+    "default": -0.34
+   },
+   "source_note": "hipotetinis; istorinis dydis tikslintinas"
+  },
+  {
+   "name": "AI ciklo sulėtėjimas: puslaidininkiai -40%, kita -15%, USD -10%",
+   "shocks": {
+    "sector:Semiconductors": -0.4,
+    "default": -0.15,
+    "currency:USD": -0.1
+   },
+   "source_note": "hipotetinis (audito 09 sk.)"
+  },
+  {
+   "name": "Technologijų nuosmukis -33% (2022 tipo)",
+   "shocks": {
+    "sector:Semiconductors": -0.33,
+    "sector:Software": -0.33,
+    "default": -0.18
+   },
+   "source_note": "hipotetinis; istorinis dydis tikslintinas"
+  }
+ ]
+}

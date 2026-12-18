@@ -1,0 +1,8 @@
+as_of,account,instrument_id,name,asset_class,quantity,price,currency,sector,region,speculative,liquidity_tier
+2026-11-20,TEST_BROKER,TEST_CHIP,Testinė puslaidininkių akcija,equity,10,100,USD,Semiconductors,US,false,L2
+2026-11-20,TEST_BROKER,TEST_SPEC,Testinė spekuliatyvi akcija,equity,100,5,USD,Software,US,true,L2
+2026-11-20,TEST_BANK,TEST_WORLD,Testinis pasaulio fondas,fund,50,40,EUR,Diversified,Global,false,L2
+2026-11-20,TEST_BANK,TEST_CASH,Grynieji,cash,1,1000,EUR,Cash,EU,false,L1
+2026-11-20,TEST_PENSION,TEST_P2,II pakopa,pension_II,1,3000,EUR,Diversified,Global,false,L3
+2026-11-20,TEST_PRIVATE,TEST_REC,Gautina suma,receivable,1,2000,EUR,Receivable,LT,false,L4
+2026-11-20,TEST_BANK,TEST_LOAN,Paskola,liability,1,500,EUR,Liability,LT,false,L3

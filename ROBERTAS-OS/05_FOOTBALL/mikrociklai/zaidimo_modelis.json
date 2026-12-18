@@ -1,0 +1,579 @@
+{
+  "version": 2,
+  "updated": "2026-12-10",
+  "sources": {
+    "R": "Roberto žinutės, 2026-12-09 ir 2026-12-10",
+    "MET": "trenerio_metodika.md (Apple Notes: Master note ir Game idea)",
+    "PH": "PHILOSOPHY prezentacija, skaidrės 6–9",
+    "PRI": "Tarpsezonio komandos prioritetai 2026/27 (2026-11-24)",
+    "KUL": "Komandos kultūra ir GOALS",
+    "KONF": "Konferencijos skaidrės (nuotraukos, 2026-12-09)",
+    "BLK": "VFA-BLOKAI Excel, GM žymos",
+    "SEZ": "2026 m. sezono apžvalga (rodikliai)"
+  },
+  "core": [
+    {
+      "id": "c-superiority",
+      "name": "Pranašumas ir nuolatinis judėjimas",
+      "desc": "Kuriame ir atpažįstame pranašumą (2v1, 3v2) ir žaidžiame per jį. Visi juda: fluidity, ne pozicijos.",
+      "points": [
+        {
+          "t": "Pranašumo situacijos ir nuolatinis judėjimas, fluidity",
+          "s": "R"
+        },
+        {
+          "t": "The common idea: 2v1. Pasiekti kokybinį, kiekybinį ir pozicinį pranašumą",
+          "s": "MET"
+        },
+        {
+          "t": "Find free player; kai jo nėra – sukurti laisvą žaidėją",
+          "s": "MET"
+        },
+        {
+          "t": "Kurti paso linijas ir judėti po paso: vieni žaidžia, kiti kuria naudą",
+          "s": "MET"
+        },
+        {
+          "t": "Overload-isolate: pritraukti vienoje pusėje, keisti pusę ir išnaudoti 1v1 / 2v1",
+          "s": "MET"
+        },
+        {
+          "t": "Flexibility of positions: structure creates freedom",
+          "s": "PH"
+        }
+      ],
+      "kpi": [
+        "k-switch"
+      ]
+    },
+    {
+      "id": "c-forward",
+      "name": "Tarp linijų (AAA) ir į priekį, kai galime",
+      "desc": "Pirma mintis – į priekį. Randame žaidėją AAA zonoje arba įvedame į ją ir laužome linijas.",
+      "points": [
+        {
+          "t": "Žaidimas tarp linijų, AAA zonos ir galimybė žaisti į priekį, kai galime",
+          "s": "R"
+        },
+        {
+          "t": "Rasti žaidėją AAA arba vesti į ją; į AAA žaidžiame į kojas",
+          "s": "MET"
+        },
+        {
+          "t": "Play forward whenever possible – break lines early",
+          "s": "PH"
+        },
+        {
+          "t": "Top players find a way to play forward (61 %)",
+          "s": "MET"
+        },
+        {
+          "t": "Kai AAA nėra: ištempti horizontaliai ir vertikaliai → keisti pusę (min. 2 linijos) → kūrybiškumas",
+          "s": "MET"
+        },
+        {
+          "t": "Dominate midfield → dominate the game",
+          "s": "MET"
+        }
+      ],
+      "kpi": [
+        "k-aaa",
+        "k-lines"
+      ]
+    },
+    {
+      "id": "c-behind",
+      "name": "Erdvės už nugarų: gilūs bėgimai, pass & go",
+      "desc": "Atakuojame erdves už gynėjų nugarų įvairiais giliais bėgimais. Pass & go visada.",
+      "points": [
+        {
+          "t": "Gilūs ir įvairūs deep runs. Pass & go visada",
+          "s": "R"
+        },
+        {
+          "t": "Priėmus AAA – iškart atakuoti erdves už gynėjų nugarų",
+          "s": "MET"
+        },
+        {
+          "t": "Kirtimas iš blind zone į atlaisvintą erdvę",
+          "s": "MET"
+        },
+        {
+          "t": "Deep runs: overlap, underlap, third-man",
+          "s": "PH"
+        },
+        {
+          "t": "Visada nori kirsti, atpažįsta, kada atšokti, o kada kirsti",
+          "s": "PRI"
+        },
+        {
+          "t": "Aukšta varžovų linija → žaidžiame už nugarų",
+          "s": "MET"
+        }
+      ],
+      "kpi": [
+        "k-behind"
+      ]
+    },
+    {
+      "id": "c-compact",
+      "name": "Kompaktiškumas ir atstumai",
+      "desc": "Linijos arti ir sujungtos. Vienas kito supratimas: kiekvienas žino, kur turi būti.",
+      "points": [
+        {
+          "t": "Kompaktiškumas ir atstumai, linijos, vienas kito supratimas",
+          "s": "R"
+        },
+        {
+          "t": "Kompaktiškumas ir tinkami atstumai tarp linijų",
+          "s": "PRI"
+        },
+        {
+          "t": "Compact and connected – every line, every moment",
+          "s": "PH"
+        },
+        {
+          "t": "Distances between players; defend with triangles",
+          "s": "MET"
+        },
+        {
+          "t": "Supportas, kai varžovas pradeda spausti",
+          "s": "PRI"
+        },
+        {
+          "t": "Komunikacija: individualus → grandis → grupė",
+          "s": "MET"
+        }
+      ],
+      "kpi": [
+        "k-compact"
+      ]
+    },
+    {
+      "id": "c-control",
+      "name": "Kontrolė",
+      "desc": "Valdome kamuolį, erdvę ir tempą. Žaidžiame varžovo pusėje ir diktuojame rungtynes.",
+      "points": [
+        {
+          "t": "Bendrai norime kontroliuoti",
+          "s": "R"
+        },
+        {
+          "t": "Our football is built on awareness, quality and control",
+          "s": "PH"
+        },
+        {
+          "t": "Daugiau žaisti varžovų pusėje",
+          "s": "MET"
+        },
+        {
+          "t": "Slow → attract → explode: greitiname, kai pramušta linija, overload ar tranzicija",
+          "s": "MET"
+        },
+        {
+          "t": "Pirmos ir paskutinės 5 min kiekviename kėlinyje – kritinės",
+          "s": "MET"
+        }
+      ],
+      "kpi": [
+        "k-tilt"
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "id": "att",
+      "name": "Ataka",
+      "principles": [
+        {
+          "id": "a-build",
+          "name": "Statymas",
+          "desc": "Išeiname iš savo trečdalio per struktūrą, ne per ilgą kamuolį iš bėdos.",
+          "points": [
+            {
+              "t": "GK kaip platforma: padeda kamuolio pusėje, kūno padėtis pusei keisti",
+              "s": "MET"
+            },
+            {
+              "t": "CB (weak side) visada kuria perdavimo liniją",
+              "s": "MET"
+            },
+            {
+              "t": "CB gali atlikti sunkius pasus tarp linijų į AAA",
+              "s": "MET"
+            },
+            {
+              "t": "DM nusileidžia tarp CB tik tada, kai varžovas neleidžia įžaisti CB",
+              "s": "MET"
+            },
+            {
+              "t": "Attract pressure · Use or play over the press · Use the GK and no. 9",
+              "s": "KONF"
+            }
+          ]
+        },
+        {
+          "id": "a-aaa",
+          "name": "Žaidimo blokai",
+          "desc": "Mūsų paternai, kaip pasiekti AAA ir už nugarų.",
+          "points": [
+            {
+              "t": "UP-Back-Through: randi tarp linijų, atmeta, trečias kerta. Ištraukti CB",
+              "s": "MET"
+            },
+            {
+              "t": "Out-in-out: ištraukiame FB (atšoka W, kerta FB, arba atšoka ST, kerta W)",
+              "s": "MET"
+            },
+            {
+              "t": "Overload-isolate ir switch and slice",
+              "s": "MET"
+            },
+            {
+              "t": "Weak-side fullback: įstrižas įmetimas tarp FB ir CB, deep run from winger",
+              "s": "MET"
+            },
+            {
+              "t": "Siena ir trečias žaidėjas; siena ir judėjimas už nugaros",
+              "s": "MET"
+            }
+          ]
+        },
+        {
+          "id": "a-rhythm",
+          "name": "Struktūra ir rotacijos",
+          "desc": "5 kanalai ir aiškios pozicinės taisyklės. Rotuojame su tikslu.",
+          "points": [
+            {
+              "t": "Išsidėstome per 5 vertikalius kanalus; pasas kerta bent 1 sektorių",
+              "s": "MET"
+            },
+            {
+              "t": "2 CM: vienas 1/2/3, kitas 3/4/5 kanale, dviese ne 3-iame; 10 už saugų nugarų 2/3/4",
+              "s": "MET"
+            },
+            {
+              "t": "W (weak side) plotis ant gynėjų linijos; W (strong side) kišenėje 2/4 kanale",
+              "s": "MET"
+            },
+            {
+              "t": "Rotuojame tam, kad žaistume į priekį, kurtume AAA ir laisvą žmogų",
+              "s": "MET"
+            }
+          ]
+        },
+        {
+          "id": "a-balance",
+          "name": "Balansas atakoje",
+          "desc": "Atakuodami esame pasiruošę praradimui.",
+          "points": [
+            {
+              "t": "FB (weak side) eina į vidurį ir kuria balansą (4/5 kanalai)",
+              "s": "MET"
+            },
+            {
+              "t": "Awareness and balance in every action",
+              "s": "PH"
+            },
+            {
+              "t": "Pasiruošę presingui po praradimo (6 s taisyklė)",
+              "s": "MET"
+            }
+          ]
+        },
+        {
+          "id": "a-1v1",
+          "name": "Agresyvus 1v1",
+          "desc": "Drąsiai į 1v1, ypač po pusės keitimo ir AAA zonose.",
+          "points": [
+            {
+              "t": "Ne visos 1v1 situacijos yra lygios",
+              "s": "MET"
+            },
+            {
+              "t": "6 scenarijai: iš priekio, už nugaros (75 % elito), iš krašto, ateina padengti, be kontakto, oro dvikova",
+              "s": "MET"
+            },
+            {
+              "t": "Outplay your direct opponent · Wingers 1v1 · Double movement",
+              "s": "KONF"
+            }
+          ]
+        },
+        {
+          "id": "a-box",
+          "name": "Box attacking",
+          "desc": "Į baudos aikštelę ateiname su skaičiumi ir užbaigiame greitai.",
+          "points": [
+            {
+              "t": "Minimum 3 žaidėjai boxe, bet kokioje organizacijoje",
+              "s": "MET"
+            },
+            {
+              "t": "Cross ≠ pabaiga, o tęsinys; tikslas 40 % sėkmingų skersų",
+              "s": "KUL"
+            },
+            {
+              "t": "Deep before wide > score from the sides",
+              "s": "KUL"
+            },
+            {
+              "t": "Finishing: 1–2 lietimai; close opponent → receive behind",
+              "s": "MET"
+            },
+            {
+              "t": "Always with the intention to score",
+              "s": "PH"
+            }
+          ],
+          "kpi": [
+            "k-box"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdef",
+      "name": "Tranzicija į gynybą",
+      "principles": [
+        {
+          "id": "t-counterpress",
+          "name": "Kontrpresingas",
+          "desc": "Praradę iškart spaudžiame, kiti saugo erdvę.",
+          "points": [
+            {
+              "t": "6 sekundžių taisyklė: artimiausi spaudžia, kiti formuoja bloką",
+              "s": "MET"
+            },
+            {
+              "t": "Immediate counter-press · Sprint behind the ball",
+              "s": "PH"
+            },
+            {
+              "t": "Stay compact and aggressive · Control space before the ball",
+              "s": "PH"
+            },
+            {
+              "t": "Better to foul than lose the runner",
+              "s": "PH"
+            }
+          ],
+          "kpi": [
+            "k-cp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def",
+      "name": "Gynyba",
+      "principles": [
+        {
+          "id": "d-press",
+          "name": "Presingas",
+          "desc": "Ginamės į priekį. Pirmas spaudimas nustato viską.",
+          "points": [
+            {
+              "t": "Defend forward · Pressing is the most offensive idea",
+              "s": "MET"
+            },
+            {
+              "t": "Presingas tiek geras, kiek pirmas spaudimas; 3–5 m – einame su viskuo",
+              "s": "MET"
+            },
+            {
+              "t": "Trigeriai: 6 s, nepatogi zona ar blogas lietimas, spąstai, presingas su rizika",
+              "s": "MET"
+            },
+            {
+              "t": "Nuo artimiausio žaidėjo spaudimas tęsiasi iki paskutinės linijos",
+              "s": "PH"
+            }
+          ]
+        },
+        {
+          "id": "d-block",
+          "name": "Blokas",
+          "desc": "Kontroliuojame erdvę prieš kamuolį ir saugome vidurį.",
+          "points": [
+            {
+              "t": "Control space before controlling the ball",
+              "s": "PH"
+            },
+            {
+              "t": "5 principai: open ball, box, side, pass back, domination",
+              "s": "PH"
+            },
+            {
+              "t": "Protect the middle – force wide",
+              "s": "PH"
+            },
+            {
+              "t": "Pirmi į aukštą kamuolį, pirmi į antrą kamuolį",
+              "s": "MET"
+            }
+          ]
+        },
+        {
+          "id": "d-box",
+          "name": "Box defending (kolektyviai)",
+          "desc": "Paskutiniuose metruose: tankis, blokai ir ALL IN.",
+          "points": [
+            {
+              "t": "Max aggression in the last meters – ALL IN",
+              "s": "PH"
+            },
+            {
+              "t": "Keep them out of the box · Density over area · Don't block vision for GK",
+              "s": "KONF"
+            },
+            {
+              "t": "Blokas toli (>3 m): kojos kartu, be didelio paskutinio žingsnio; arti (0–3 m): laimėti arba blokuoti, rankos už nugaros",
+              "s": "KONF"
+            },
+            {
+              "t": "Su GK: vienas žengia ir spaudžia smūgio koją, GK dengia vidurį",
+              "s": "KONF"
+            },
+            {
+              "t": "Clean sheet mentality: aiškus susitarimas gynybos fazėje",
+              "s": "KUL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tatt",
+      "name": "Tranzicija į ataką",
+      "principles": [
+        {
+          "id": "t-forward",
+          "name": "Atgavę: kontrolė arba einame",
+          "desc": "Greitai sprendžiame: saugiai išlaikyti ar iškart pirmyn.",
+          "points": [
+            {
+              "t": "Decide fast: control or go",
+              "s": "PH"
+            },
+            {
+              "t": "Take the ball out of pressure · Play forward",
+              "s": "PH"
+            },
+            {
+              "t": "Sprint forward – whole team reacts · Recognize free man",
+              "s": "PH"
+            },
+            {
+              "t": "One extra pass to secure clarity",
+              "s": "PH"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "name": "Standartai",
+      "principles": [
+        {
+          "id": "s-set",
+          "name": "Standartai",
+          "desc": "Reikia papildyti: kol kas tik keli punktai iš užrašų.",
+          "points": [
+            {
+              "t": "Kampiniai – antri kamuoliai; win second balls",
+              "s": "MET"
+            },
+            {
+              "t": "Pirmas kontaktas gynyboje per varžovo standartus",
+              "s": "MET"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "kpis": [
+    {
+      "id": "k-tilt",
+      "name": "Field tilt",
+      "def": "Mūsų pasai varžovo trečdalyje / visi pasai paskutiniuose trečdaliuose, %",
+      "unit": "%",
+      "base": 71.9,
+      "best": 95.6,
+      "dir": "up",
+      "pr": "c-control"
+    },
+    {
+      "id": "k-aaa",
+      "name": "Pasai į AAA",
+      "def": "Sėkmingi / bandymai, %",
+      "unit": "%",
+      "base": null,
+      "best": null,
+      "dir": "up",
+      "pr": "c-forward"
+    },
+    {
+      "id": "k-lines",
+      "name": "Linijas laužiantys pasai",
+      "def": "Pasai, praeinantys bent vieną varžovo liniją",
+      "unit": "",
+      "base": 14.2,
+      "best": 29,
+      "dir": "up",
+      "pr": "c-forward"
+    },
+    {
+      "id": "k-behind",
+      "name": "Bėgimai už nugarų",
+      "def": "Bėgimai už gynybos linijos (kiek kartų gavome kamuolį)",
+      "unit": "",
+      "base": null,
+      "best": null,
+      "dir": "up",
+      "pr": "c-behind"
+    },
+    {
+      "id": "k-switch",
+      "name": "Pusės keitimo tęsinys",
+      "def": "Keitimai, po kurių sekė 1v1, 2v1 ar įėjimas į trečdalį, %",
+      "unit": "%",
+      "base": null,
+      "best": null,
+      "dir": "up",
+      "pr": "c-superiority"
+    },
+    {
+      "id": "k-box",
+      "name": "Įėjimai į baudos aikštelę",
+      "def": "Sėkmingas pasas ar varymas į baudos aikštelę",
+      "unit": "",
+      "base": 37,
+      "best": null,
+      "dir": "up",
+      "pr": "a-box"
+    },
+    {
+      "id": "k-cp",
+      "name": "Atgavimai per 6 s",
+      "def": "Atgavimai per 6 s / praradimai, %",
+      "unit": "%",
+      "base": null,
+      "best": null,
+      "dir": "up",
+      "pr": "t-counterpress"
+    },
+    {
+      "id": "k-compact",
+      "name": "Varžovo smūgiai po perėjimų",
+      "def": "Varžovo smūgiai po mūsų praradimo per 15 s",
+      "unit": "",
+      "base": 2.2,
+      "best": null,
+      "dir": "down",
+      "pr": "c-compact"
+    }
+  ]
+}

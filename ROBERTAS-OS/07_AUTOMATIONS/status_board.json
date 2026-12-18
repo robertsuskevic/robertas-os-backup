@@ -1,0 +1,70 @@
+{
+  "_note": "Vienintelis rankinis tikros būsenos sąrašas Command Center skirtuke Sistema. 'veikia' tik su patikrinimo įrodymu. Atnaujina Claude.",
+  "updated": "2026-12-17 21:50 UTC",
+  "veikia": [
+    {
+      "t": "W1 rytinis briefas, d. d. 06:52",
+      "p": "Paleidimai 11-23–12-17, vienas nepristatytas (12-04); kalendorius ✓"
+    },
+    {
+      "t": "W13 investicijų sargas, an–št 06:23",
+      "p": "Kasdien nuo 11-28; tylus be priežasties; padengimas ~75 % (įvertis)"
+    },
+    {
+      "t": "W4 sekmadienio apžvalga + investicijos, sk. 17:47",
+      "p": "4 ataskaitos 11-22–12-13"
+    },
+    {
+      "t": "W5 Radar, tr. 11:41",
+      "p": "5 ataskaitos 11-22–12-16"
+    },
+    {
+      "t": "Google Calendar tik skaitymas",
+      "p": "W1 kviečia tik list_events"
+    },
+    {
+      "t": "Automatiniai testai 95/95",
+      "p": "Patikrinta 2026-12-17"
+    },
+    {
+      "t": "Atsarginės kopijos (tools/backup.py)",
+      "p": "Pirma kopija ir atkūrimo bandymas 2026-12-17; toliau kasdien per W1"
+    }
+  ],
+  "testuojama": [
+    {
+      "t": "W14 trenerio skaitykla, sk. 20:13",
+      "p": "Veikia, bet 33 neperskaityti: apimtis peržiūrima"
+    },
+    {
+      "t": "Sekmadienio 📊 naudos klausimas ir 💭 trys klausimai",
+      "p": "Pirmą kartą 2026-12-20"
+    },
+    {
+      "t": "Savaitės 🔴 atranka pirmadienio briefe",
+      "p": "Pirmą kartą 2026-12-21"
+    }
+  ],
+  "neprijungta": [
+    {
+      "t": "Apple Reminders",
+      "p": "Debesies integracijos nėra"
+    },
+    {
+      "t": "Gmail, Google Drive",
+      "p": "Nejungta"
+    },
+    {
+      "t": "VFA sistemos",
+      "p": "Nejungta (sprendimas D-04)"
+    },
+    {
+      "t": "Realaus laiko kainos",
+      "p": "Debesyje API užblokuotos"
+    },
+    {
+      "t": "Kopija už projekto ribų (off-site)",
+      "p": "Laukia Roberto sprendimo"
+    }
+  ]
+}

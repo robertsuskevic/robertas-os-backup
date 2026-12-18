@@ -1,0 +1,665 @@
+{
+  "_note": "Trenerio skaitykla (goal 02 · First Team). Pildo W14 kas savaitę arba Claude pokalbyje. Kiekvienas įrašas patikrintas atidarant nuorodą. Straipsniai originalo kalba, 'why' lietuviškai. Rodoma Command Center → 02 First Team → Skaitykla. Dienos straipsnį (laukas daily, retai must = privaloma perskaityti) prideda W1 rytinis briefas. Rūšiuojama nuo naujausių (published); senesni nei 90 d. automatiškai rodomi skiltyje Archyvas.",
+  "updated": "2026-12-16",
+  "interests": [
+    "Žaidimo modelis",
+    "Possession / pozicinis žaidimas",
+    "Build-up",
+    "Kontrspaudimas ir rest defence",
+    "Spaudimas",
+    "Perėjimai",
+    "Jaunimo integracija",
+    "UEFA Pro",
+    "Standartinės padėtys",
+    "Duomenų analitika",
+    "Klubo kūrimas ir lyderystė"
+  ],
+  "items": [
+    {
+      "id": "uefa-ucl-sf-phases-2026",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 5,
+      "title": "Champions League Performance Insights: How semi-finalists showcase the key phases",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Ten Hag, Mendieta)",
+      "published": "2026-04-27",
+      "lang": "EN",
+      "kind": "Analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02a4-207d3e47819e-f92d393cfd51-1000--champions-league-performance-insights-how-semi-finalists-sho/",
+      "topics": [
+        "Žaidimo modelis",
+        "Perėjimai"
+      ],
+      "why": "Keturių fazių žaidimo modelis per 2025/26 pusfinalininkus (Bayern, Arsenal, Atlético, PSG); Mendietos mintis, kad modelis remiasi „dviem trimis detalėmis“, tiesiogiai tinka 2027 m. modelio peržiūrai.",
+      "summary": "Ten Hag aprašo kiekvienos fazės tikslą; pavyzdžiai: Bayern organizuota ataka (21 seka 10+ perdavimų), Arsenal gynybiniai perėjimai, Atlético žema gynyba, PSG atakos perėjimai."
+    },
+    {
+      "id": "uefa-ucl-man-marking-2026",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 5,
+      "title": "Champions League Performance Insights: Finding solutions to man-marking",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Erik ten Hag)",
+      "published": "2026-01-30",
+      "lang": "EN",
+      "kind": "Analizė + pratimas",
+      "url": "https://fr.uefa.com/uefachampionsleague/news/02a1-1fceb8b0716e-5ad137580ad0-1000--champions-league-performance-insights-finding-solutions-to-m",
+      "topics": [
+        "Build-up",
+        "Spaudimas"
+      ],
+      "session": true,
+      "why": "PSV ir Bayern abu žaidė man-to-man per visą aikštę: kaip išeiti per vartininką, bėgimus iš gylio ir ilgą perdavimą. I lygoje daugės man-oriented spaudimo, o čia yra paruoštas 9v9+2 vertikalumo pratimas.",
+      "summary": "Puslapio sąsaja prancūziška, straipsnio tekstas angliškas. Žaidimas PSV–Bayern (8 turas, 2025/26)."
+    },
+    {
+      "id": "fifa-wc26-counterpress-gk",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 5,
+      "title": "Group-stage review: Counter-pressing and goalkeeper distribution",
+      "source": "FIFA Training Centre · TSG",
+      "author": "FIFA TSG (M. O'Neill, P. Zuberbühler)",
+      "published": "2026-06-30",
+      "lang": "EN",
+      "kind": "Turnyro analizė (video)",
+      "url": "https://www.fifatrainingcentre.com/en/fifa-world-cup-2026/group-stage-review.php",
+      "topics": [
+        "Kontrspaudimas ir rest defence",
+        "Build-up"
+      ],
+      "why": "3+2 rest defence kaip kontrspaudimo pagrindas ir didelis pokytis: vartininkai mušė tik 52 % vartų smūgių (2022 m. 91 %), build-up pradeda gynėjai. Gera medžiaga vartininko vaidmeniui tavo modelyje.",
+      "summary": "JAV ir Kanada daugiausiai laiko be kamuolio praleido kontrspaudime; pavyzdžiai su Suzuki, Courtois, Pickford."
+    },
+    {
+      "id": "sv-mjallby-possession-2025",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 5,
+      "title": "Mjällby AIF: An Analysis of the Swedish Champions' Possession Play",
+      "source": "Spielverlagerung",
+      "author": "MH",
+      "published": "2025-12-23",
+      "lang": "EN",
+      "kind": "Ilga analizė",
+      "url": "https://spielverlagerung.com/2025/12/23/mjallby-aif-mh/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Build-up"
+      ],
+      "why": "Mažo biudžeto klubas tapo čempionu su aiškiu possession modeliu: 1-3-2-4-1, vartų smūgių struktūros ir build-up prieš aukštą spaudimą bei man-marking. Artimiausias pavyzdys VFA situacijai, kai keliama lyga.",
+      "summary": "Šešių 2025 m. Allsvenskan rungtynių analizė, centrinė „Y“ struktūra, perėjimai tarp blokų."
+    },
+    {
+      "id": "sv-bodo-city-atleti-2026",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 4,
+      "title": "Double analysis: Bodø/Glimt impressive against Manchester City and Atletico Madrid",
+      "source": "Spielverlagerung",
+      "author": "MX",
+      "published": "2026-01-31",
+      "lang": "EN",
+      "kind": "Rungtynių analizė",
+      "url": "https://spielverlagerung.com/2026/01/31/double-analysis-bodo-glimt-impressive-against-manchester-city-and-atletico-madrid-mx/",
+      "topics": [
+        "Spaudimas",
+        "Kontrspaudimas ir rest defence"
+      ],
+      "why": "Kaip mažesnės lygos klubas su aiškia identitetu laimi prieš didžiuosius: 4-4-2 blokas, spaudimo trigeriai ir kontrspaudimas po antrųjų kamuolių. Naudinga ir kaip karjeros argumentas apie modelį, kuris veikia su ribotais resursais.",
+      "summary": "Bodø/Glimt 3:1 prieš Man City ir rungtynės su Atlético (2025/26 UCL)."
+    },
+    {
+      "id": "fifa-wc26-back-three-channels",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 4,
+      "title": "Round review: Building up in a back three and exploiting inside channels",
+      "source": "FIFA Training Centre · TSG",
+      "author": "FIFA TSG (J. Ludlow, J. D. Tomasson)",
+      "published": "2026-06-20",
+      "lang": "EN",
+      "kind": "Turnyro analizė (video)",
+      "url": "https://www.fifatrainingcentre.com/en/fifa-world-cup-2026/building-up-in-a-back-three-and-exploiting-inside-channels.php",
+      "topics": [
+        "Build-up",
+        "Possession / pozicinis žaidimas"
+      ],
+      "why": "Du konkretūs build-up sprendimai: vidurio saugas nusileidžia tarp gynėjų (Rabiot) ir invertuotas krašto gynėjas į vidinį koridorių (Laryea). Trumpa, aiški, tinka parodyti štabui.",
+      "summary": "Video su TSG komentarais, WC 2026."
+    },
+    {
+      "id": "cv-switching-play-2026",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 4,
+      "title": "In Focus: Switching play",
+      "source": "The Coaches' Voice · Learning",
+      "author": "Coaches' Voice",
+      "published": "2026-08-21",
+      "lang": "EN",
+      "kind": "Principai + pratimai",
+      "url": "https://learning.coachesvoice.com/cv/in-focus-switching-play/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Jaunimo integracija"
+      ],
+      "session": true,
+      "why": "Principai (pritrauk, tada atakuok; plotis ir gylis) ir akademijų pratimai iš Aston Villa U21, Tottenham U18, Hibernian U17. Lengva perkelti į tarpsezonio treniruotes.",
+      "summary": "Terzić Dortmund dvigubi perkėlimai prieš PSG, perkėlimai per pivot 3-4-3 sistemoje."
+    },
+    {
+      "id": "cv-breaking-lines-2026",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 4,
+      "title": "In Focus: Breaking lines",
+      "source": "The Coaches' Voice · Learning",
+      "author": "Coaches' Voice",
+      "published": "2026-02-16",
+      "lang": "EN",
+      "kind": "Principai + pratimai",
+      "url": "https://learning.coachesvoice.com/cv/in-focus-breaking-lines/",
+      "topics": [
+        "Build-up",
+        "Jaunimo integracija"
+      ],
+      "session": true,
+      "why": "Linijų laužymas su spaudimu ir be jo, priėmimo principai (skenavimas, pirmas lietimas) ir centrinės persvaros build-up žaidimas. Tinka individualiam darbui su vidurio saugais.",
+      "summary": "Treneriai: L. Benstead, J. Hewitson (Sunderland U18), S. Phelan (Everton U16)."
+    },
+    {
+      "id": "jss-academy-first-team-2026",
+      "batch": "2026-11-23",
+      "pick": true,
+      "score": 4,
+      "title": "Academy prospect to first team regular: elite head coach and player experiences of youth to first team transition in football",
+      "source": "Journal of Sports Sciences (open access)",
+      "author": "McGuigan, Dello Iacono, McRobert, Cowan, Unnithan",
+      "published": "2026-08-27",
+      "lang": "EN",
+      "kind": "Tyrimas",
+      "url": "https://research-portal.uws.ac.uk/en/publications/academy-prospect-to-first-team-regular-elite-head-coach-and-playe/",
+      "topics": [
+        "Jaunimo integracija"
+      ],
+      "why": "Tiesiai apie tavo 02 tikslo dalį: kas lemia akademijos žaidėjo perėjimą į pirmą komandą (mentalitetas virš talento, adaptacija, tilto kūrimas). Kokybinis tyrimas, maža imtis (1 treneris, 4 žaidėjai), tad skaityk kaip įžvalgas, ne įrodymą.",
+      "summary": "PDF laisvai prieinamas portale (CC BY-NC-ND)."
+    },
+    {
+      "id": "esc-relationism-hamilton",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 4,
+      "title": "Relationism in theory and practice",
+      "source": "Elite Soccer Coaching",
+      "author": "Jamie Hamilton (interviu)",
+      "published": "",
+      "lang": "EN",
+      "kind": "Interviu + pratimas",
+      "url": "https://elitesoccercoaching.net/player-and-coach-development/relationism-in-theory-and-practice",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Jaunimo integracija"
+      ],
+      "session": true,
+      "why": "Priešingas požiūris pozicinei mokyklai: toco y me voy, tabela, escadinha ir kaip tai treniruojama su U16 (taškai už sienelę ir diagonalius). Vertinga UEFA Pro diskusijoms ir laisvės žaidėjams balansui.",
+      "summary": "Diniz Fluminense, Rydström Malmö, De Zerbi Brighton pavyzdžiai. Data puslapyje nenurodyta."
+    },
+    {
+      "id": "sv-ucl-final-future-2026",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 3,
+      "title": "Champions League Final: What the Future of Football Looks Like",
+      "source": "Spielverlagerung",
+      "author": "MH",
+      "published": "2026-06-01",
+      "lang": "EN",
+      "kind": "Esė",
+      "url": "https://spielverlagerung.com/2026/06/01/champions-league-final-what-the-future-of-football-looks-like-mh/",
+      "topics": [
+        "Žaidimo modelis",
+        "Spaudimas"
+      ],
+      "why": "Sveikas priešnuodis madoms: vieno finalo (Arsenal–PSG) nereikia skaityti kaip ateities verdikto; ateitis yra stilių derinys, pvz. žemas blokas su man-oriented spaudimu.",
+      "summary": ""
+    },
+    {
+      "id": "uefa-technical-reports-2526",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 3,
+      "title": "Read the official 2025/26 technical reports",
+      "source": "UEFA.com",
+      "author": "UEFA",
+      "published": "2026-06-12",
+      "lang": "EN",
+      "kind": "Techninės ataskaitos (PDF)",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20d7f1dee946-a9e92820d7fc-1000--read-the-official-2025-26-technical-reports/",
+      "topics": [
+        "Žaidimo modelis",
+        "UEFA Pro"
+      ],
+      "why": "Oficialios UCL, UEL, UECL ir UWCL techninės ataskaitos: Arsenal kompaktiškumas finale, Emery Aston Villa ir standartinės padėtys. Pirminis šaltinis UEFA Pro darbams.",
+      "summary": "Nuorodos į PDF yra uefatechnicalreports.com."
+    },
+    {
+      "id": "sv-protagonists-relativism-2024",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 3,
+      "classic": true,
+      "title": "Protagonists Of The Game – Between Absolutism and Relativism",
+      "source": "Spielverlagerung",
+      "author": "IB (su Jamie Hamilton)",
+      "published": "2024-01-10",
+      "lang": "EN",
+      "kind": "Teorija (ilga)",
+      "url": "https://spielverlagerung.com/2024/01/10/protagonists-of-the-game-between-absolutism-and-relativism/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "UEFA Pro"
+      ],
+      "why": "Klasika: išsamiausias pozicinio ir funkcinio (relacinio) žaidimo palyginimas, įskaitant mintį, kad pozicinis tinka lygoms, o funkcinis taurėms. Ilgas, bet vertas savaitgalio.",
+      "summary": ""
+    },
+    {
+      "id": "uefa-setting-the-press-2024",
+      "batch": "2026-11-23",
+      "pick": false,
+      "score": 3,
+      "classic": true,
+      "title": "Champions League performance insights: Setting the press",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Southgate, Martínez, Solskjær)",
+      "published": "2024-02-05",
+      "lang": "EN",
+      "kind": "Analizė + 2 pratimai",
+      "url": "https://www.uefa.com/uefachampionsleague/news/028a-1a1bf5c2d303-4a5106d81f09-1000--champions-league-performance-insights-setting-the-press/",
+      "topics": [
+        "Spaudimas"
+      ],
+      "session": true,
+      "why": "Zoninis ir man-to-man aukštas spaudimas vienoje vietoje (Copenhagen, PSV, Dortmund, Newcastle) su dviem paruoštais pratimais. Gera bazė, jei 2027 m. keisi spaudimo principus.",
+      "summary": "Pratimai: 3v3 zoninė gynyba dviejose 15x10 m zonose; 4v4+GK dvigubas spaudimas 32x25 m."
+    },
+    {
+      "id": "uefa-porto-beat-pressure-2026",
+      "batch": "2026-11-25",
+      "pick": true,
+      "daily": "2026-11-25",
+      "score": 4,
+      "title": "Champions League Performance Insights: How Porto beat the pressure",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Thomas Frank, Phil Church)",
+      "published": "2026-11-06",
+      "lang": "EN",
+      "kind": "Analizė + trenerio įžvalgos",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ab-22018a8bfba6-a4a2da1afe31-1000--champions-league-performance-insights-how-porto-beat-the-pre/",
+      "topics": [
+        "Build-up prieš man-to-man",
+        "Possession / pozicinis žaidimas"
+      ],
+      "session": false,
+      "why": "Kaip Porto (4-1 prieš Napoli) išsivadavo iš man-to-man spaudimo per rotacijas tarp linijų: tiesiai tavo build-up iššūkiui I lygoje.",
+      "summary": "Veigos judėjimas žemyn į centrą ir varymas su kamuoliu; trenerio skyrius apie No10 ugdymą (padėtis build-up, 1v1 mažose erdvėse). Pratimų nėra."
+    },
+    {
+      "id": "cv-dyche-beating-high-press-2026",
+      "pick": true,
+      "score": 5,
+      "title": "Football tactics with Sean Dyche: Beating a high press",
+      "source": "The Coaches' Voice · Learning",
+      "author": "Craig Bloomfield (su Sean Dyche)",
+      "published": "2026-11-24",
+      "lang": "EN",
+      "kind": "Principai + pratimas (video)",
+      "url": "https://learning.coachesvoice.com/cv/sean-dyche-tactics-masterclass-beating-a-high-press/",
+      "topics": [
+        "Build-up",
+        "Spaudimas"
+      ],
+      "session": true,
+      "why": "Kaip išeiti iš aukšto spaudimo prieš 4-4-2 su dviem aukštais puolėjais ir prieš penkių gynėjų liniją, vartininko vaidmuo ir pratimas pabaigoje. Tiesiai tinka I lygos build-up planui.",
+      "summary": "Pirma trijų dalių serijos „žaidimas per trečdalius“ dalis.",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "sv-como-manutd-access-2026",
+      "pick": true,
+      "score": 5,
+      "title": "Access, Not Chances: How Como Took Manchester United Apart",
+      "source": "Spielverlagerung",
+      "author": "LC",
+      "published": "2026-10-24",
+      "lang": "EN",
+      "kind": "Rungtynių analizė",
+      "url": "https://spielverlagerung.com/2026/10/24/access-not-chances-how-como-took-manchester-united-apart-lc/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Build-up",
+        "Spaudimas"
+      ],
+      "why": "Como (4:1) kontroliavo priėjimą build-up metu: rombas su žaidėjais pusės erdvėse, diagonalūs perkėlimai ir man-oriented spaudimas, izoliuojantis vieną pusę. Geras possession modelio pavyzdys su kartojamais modeliais.",
+      "summary": "Trečias įvartis gimė iš spaudimo trigerio po perdavimo atgal.",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "cv-jaissle-newcastle-2026",
+      "pick": true,
+      "score": 4,
+      "title": "Matthias Jaissle's Newcastle United: tactics and style of play",
+      "source": "The Coaches' Voice · Coach Watch",
+      "author": "Coaches' Voice",
+      "published": "2026-10-27",
+      "lang": "EN",
+      "kind": "Trenerio stilius",
+      "url": "https://learning.coachesvoice.com/cv/matthias-jaissle-newcastle-tactics-style-of-play/",
+      "topics": [
+        "Spaudimas",
+        "Build-up",
+        "Žaidimo modelis"
+      ],
+      "why": "Jaunas treneris su aiškiu modeliu: agresyvus 4-4-2 aukštas spaudimas, 3-1 build-up su nusileidžiančiu pivot ir vertikali ataka, plius 5 aukšto spaudimo coaching taškai.",
+      "summary": "Nuoroda į Coaches' Voice Academy aukšto spaudimo treniruotę.",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "sv-leipzig-trigger-2026",
+      "pick": false,
+      "score": 4,
+      "title": "Aspect analysis: Leipzig never found a trigger",
+      "source": "Spielverlagerung",
+      "author": "LC",
+      "published": "2026-10-20",
+      "lang": "EN",
+      "kind": "Aspekto analizė",
+      "url": "https://spielverlagerung.com/2026/10/20/aspect-analysis-leipzig-never-found-a-trigger-lc/",
+      "topics": [
+        "Spaudimas"
+      ],
+      "why": "Bayern 6:1 Leipzig per 2–3 struktūrines klaidas: nėra spaudimo į centrinį kamuolio nešėją, gynybos linija nesuderinta su vidurio linija. Naudinga kaip spaudimo klaidų kontrolinis sąrašas.",
+      "summary": "",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "uefa-ucl-fullbacks-2026",
+      "pick": false,
+      "score": 4,
+      "title": "Champions League Performance Insights: Full-backs showcase attacking fluidity",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Kieran McKenna)",
+      "published": "2026-10-12",
+      "lang": "EN",
+      "kind": "Analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02aa-21cec89a929a-1e5ff57b6650-1000--champions-league-performance-insights-full-backs-showcas/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Kontrspaudimas ir rest defence"
+      ],
+      "why": "Kraštų gynėjai, einantys į vidų ir puolimą (Llorente, Sporting), ir McKenna trys taškai: suvokimas, kelių rolių treniravimas ir rest defence apsauga.",
+      "summary": "Trumpa refleksija, be pratimo.",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "cv-liverpool-manutd-2026",
+      "pick": false,
+      "score": 3,
+      "title": "Tactical analysis: Liverpool 4 Manchester United 0",
+      "source": "The Coaches' Voice",
+      "author": "Coaches' Voice",
+      "published": "2026-11-23",
+      "lang": "EN",
+      "kind": "Rungtynių analizė",
+      "url": "https://learning.coachesvoice.com/cv/liverpool-manchester-united-tactics-november-2026/",
+      "topics": [
+        "Žaidimo modelis"
+      ],
+      "why": "Šviežia analizė: kaip Pochettino perstatė United į 5-3-1 po raudonos kortelės 8 min. ir ką tai davė. Naudinga sprendimams žaidžiant mažesniu skaičiumi.",
+      "summary": "",
+      "batch": "2026-11-25"
+    },
+    {
+      "id": "uefa-rm-beat-press-2026",
+      "batch": "2026-11-29",
+      "pick": true,
+      "score": 5,
+      "title": "Champions League Performance Insights: Real Madrid's model of how to beat the press",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA.com (Steve Holland)",
+      "published": "2026-11-27",
+      "lang": "EN",
+      "kind": "Analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ab-222bc5bc4e57-6cf3f7363a30-1000--champions-league-performance-insights-real-madrid-s-model/",
+      "topics": [
+        "Build-up",
+        "Spaudimas"
+      ],
+      "session": false,
+      "why": "Tiesiai apie build-up prieš man-to-man spaudimą: kaip pertraukos keitimai (Konaté, Huijsen, Bellingham) ir trečio žaidėjo bėgimai leido Real perlaužti PSV spaudimą; Hollando trys raktai tinka VFA build-up principams.",
+      "summary": "PSV 1:5 Real (antrasis kėlinys). Greitos kombinacijos, žaidimas į priekį su antrų kamuolių numatymu, 1v1 dvikovos; vidurio žaidėjai lieka už kamuolio. Kontrspaudimas ir rest defence neanalizuojami, pratimo nėra."
+    },
+    {
+      "id": "sv-arsenal-bvb-2026",
+      "batch": "2026-11-29",
+      "pick": true,
+      "score": 4,
+      "title": "Short Analysis: Arsenal 1:1 Borussia Dortmund",
+      "source": "Spielverlagerung",
+      "author": "LC (Next Generation)",
+      "published": "2026-11-27",
+      "lang": "EN",
+      "kind": "Rungtynių analizė",
+      "url": "https://spielverlagerung.com/2026/11/27/short-analysis-arsenal-11-borussia-dortmund-lc/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Kontrspaudimas ir rest defence",
+        "Spaudimas"
+      ],
+      "session": false,
+      "why": "Išsami struktūrinė analizė: Arsenal 4-2+1 build-up ir 3-1-6 puolime su Rice/Lewis-Skelly rest defence, prieš Dortmundo 5-4-1→5-3-2 spaudimą ir siaurą 5-3 bloką; gera medžiaga, kaip gintis prieš dominuojančią komandą Pirmoje lygoje.",
+      "summary": "~2800 žodžių. Arsenal 30 smūgių, BVB 13; Dortmundo spaudimo priskyrimų problemos, šešėlinis dengimas, išlyginimas per masalą ir smūgį už gynybos. Pratimo nėra."
+    },
+    {
+      "id": "uefa-central-corridor-2026",
+      "batch": "2026-11-29",
+      "pick": true,
+      "score": 4,
+      "title": "Champions League Performance Insights: Unlocking the central corridor",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA.com",
+      "published": "2026-11-23",
+      "lang": "EN",
+      "kind": "Principai + pratimai",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ab-222392aed279-483f242b8f47-1000--champions-league-performance-insights-unlocking-the-centra/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Žaidimo modelis"
+      ],
+      "session": true,
+      "why": "Kaip atrakinti centrą (Como, Leipzig): pritraukti ir perkelti, ritmo keitimas po spaudimo įveikimo, Nr. 10 ir Nr. 9 ryšys; trenerio refleksijoje siūlomi zoniniai mažų žaidimų pratimai, tinkami VFA treniruotėms.",
+      "summary": "46 % atviro žaidimo rezultatyvių perdavimų ankstesniame ture buvo centre. Pratimo idėja (zoninis SSG, kur Nr. 10 turi gauti kamuolį prieš nustatytą gynėjų skaičių) aprašyta trumpai, be pilno plano."
+    },
+    {
+      "id": "hm-brighton-setpieces-2026",
+      "batch": "2026-12-06",
+      "pick": true,
+      "score": 5,
+      "title": "Brighton & Hove Albion Set Piece Analysis 2026/27",
+      "source": "HybridMarking (Substack)",
+      "author": "Roman Quane (su My Game Plan)",
+      "published": "2026-11-12",
+      "lang": "EN",
+      "kind": "Standartų analizė",
+      "url": "https://hybridmarking.substack.com/p/brighton-and-hove-albion-set-piece",
+      "topics": [
+        "Standartinės padėtys",
+        "Duomenų analitika"
+      ],
+      "session": true,
+      "why": "Nauja tema skaitykloje: kaip Brighton standartų treneris per 10 turų davė 7 įvarčius iš standartų. Konkretūs, kopijuojami principai (3-3 blokuotojų ir taikinių balansas, galinio stulpo persvara prieš zoninę gynybą, laisvųjų smūgių linijos „nuleidimo“ išnaudojimas), o I lygoje standartai lemia daug taškų.",
+      "summary": "Kampinių zonos ir efektyvumas (xG/kampinį 0,046, 5 vieta; konversija 7,8 %, 1 vieta), atlikėjai, taikiniai, 4 schemos su vaizdo pavyzdžiais prieš Leeds, Chelsea, Villa, Palace. Nemokamas."
+    },
+    {
+      "id": "dof-eliteserien-almanac-2026",
+      "batch": "2026-12-06",
+      "pick": true,
+      "score": 4,
+      "title": "The 2026 Eliteserien Almanac",
+      "source": "DirectorOfFootball.com",
+      "author": "(autorius nenurodytas)",
+      "published": "2026-12-03",
+      "lang": "EN",
+      "kind": "Klubų kūrimo apžvalga",
+      "url": "https://directoroffootball.com/the-2026-eliteserien-almanac/",
+      "topics": [
+        "Klubo kūrimas ir lyderystė",
+        "Jaunimo integracija"
+      ],
+      "why": "Ne taktika, o kaip mažos lygos klubai kuriami: trenerio tęstinumas, pardavimai, akademija kaip balansas (Tromsø „academy-and-sell“, Aalesund pardavė du geriausius jaunuolius po pakilimo ir krito į 15 vietą). Tiesiai tinka VFA, kylančiai į I lygą su akademija.",
+      "summary": "Visi 16 Eliteserien klubų: treneriai, sporto direktoriai, perėjimai, „build archetype“. Pirmą kartą paskelbta 2026-09-03, atnaujinta 2026-12-03 (duomenys iki rugpjūčio pabaigos). Aprašomieji dėsningumai, ne priežastingumas: 16 klubų, 18 turų."
+    },
+    {
+      "id": "cv-iraola-liverpool-2026",
+      "batch": "2026-12-06",
+      "pick": true,
+      "score": 4,
+      "title": "Andoni Iraola's Liverpool: tactics and style of play",
+      "source": "The Coaches' Voice · Coach Watch",
+      "author": "Coaches' Voice",
+      "published": "2026-12-03",
+      "lang": "EN",
+      "kind": "Trenerio stilius",
+      "url": "https://learning.coachesvoice.com/cv/andoni-iraola-liverpool-tactics-style-of-play/",
+      "topics": [
+        "Perėjimai",
+        "Spaudimas",
+        "Žaidimo modelis"
+      ],
+      "why": "Kitoks modelis nei possession: 10 iš pirmų 15 Iraolos įvarčių gimė per 4 ar mažiau perdavimų. Aiškūs kontratakos coaching taškai ir kaip taisytas aukštas spaudimas su „plius vienu“ gale; naudinga, jei VFA I lygoje dažniau žais be kamuolio.",
+      "summary": "4-2-3-1, Wirtz–Isak ryšys, kraštų rotacijos prieš žemą bloką, centro gynėjo išėjimas į vidurį spaudime. Pratimas tik CV Academy (mokamas)."
+    },
+    {
+      "id": "asa-pressure-aggregate-2026",
+      "batch": "2026-12-06",
+      "pick": false,
+      "score": 4,
+      "title": "Pressure in the Aggregate",
+      "source": "American Soccer Analysis",
+      "author": "Nate Gilman",
+      "published": "2026-11-02",
+      "lang": "EN",
+      "kind": "Duomenų analitika",
+      "url": "https://www.americansocceranalysis.com/home/2026/11/2/pressure-in-the-aggregate",
+      "topics": [
+        "Duomenų analitika",
+        "Spaudimas"
+      ],
+      "why": "Kaip išmatuoti spaudimą be GPS ar sekimo duomenų, tik iš įvykių: trys komponentai (veiksmai su kamuoliu, sutrikdyti „lengvi“ perdavimai, priverstiniai ilgi). Idėja tinka VFA analitikams rungtynių ataskaitai, o skirtumas tarp man-oriented ir zoninio spaudimo matomas skaičiuose.",
+      "summary": "MLS ir NWSL duomenys, palyginimas su PPDA. Autorius pats nurodo ribas: matuoja stilių labiau nei kokybę, neatskiria kontrspaudimo, koreliacija nėra priežastis."
+    },
+    {
+      "id": "tgg-cardiff-academy-2026",
+      "batch": "2026-12-06",
+      "pick": false,
+      "score": 4,
+      "title": "How Cardiff City topped 14 Category One Academies in TGG Rankings",
+      "source": "Training Ground Guru",
+      "author": "Simon Austin, Ian Westbrook",
+      "published": "2026-09-09",
+      "lang": "EN",
+      "kind": "Atvejo analizė",
+      "url": "https://trainingground.guru/how-cat-two-cardiff-outranked-14-category-one-academies/",
+      "topics": [
+        "Jaunimo integracija",
+        "Klubo kūrimas ir lyderystė"
+      ],
+      "why": "Senesnis, bet labai tavo tema: po iškritimo Cardiff akademijos auklėtinių minutės pirmoje komandoje pakilo nuo 11 % iki 34 % (14 debiutų League One). Kas veikė: „player developer“ štabe, atskira akademijos bazė, ilgamečiai darbuotojai kaip kultūros saugotojai.",
+      "summary": "Akademijos vadovas Chesterfield pats perspėja neperdėti: dažniausiai pokytis tas, kad jauniems buvo duota galimybė. Biudžeto detalių nėra. Visas tekstas nemokamas, pilna lentelė tik nariams."
+    },
+    {
+      "id": "uefa-bellingham-keys-2026",
+      "batch": "2026-12-06",
+      "pick": false,
+      "score": 3,
+      "title": "Champions League Performance Insights: The keys to a Jude Bellingham masterclass",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Steve Holland, Bruno Cheyrou)",
+      "published": "2026-11-27",
+      "lang": "EN",
+      "kind": "Žaidėjo analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ab-222bc956c1e2-7dec48fd9718-1000--champions-league-performance-insights-the-keys-to-a-jude-be/",
+      "topics": [
+        "Jaunimo integracija"
+      ],
+      "why": "Individualaus plano kampas: penkios savybės, kurias UEFA išskiria jaunam atakuojančiam vidurio saugui (pasiekiamumas, numatymas, judėjimas, jėga, technika). Gera kalba individualiems pokalbiams su akademijos 8/10.",
+      "summary": "Bellinghamo įtaka antrajame kėlinyje PSV 1:5 Real. Pratimo nėra."
+    },
+    {
+      "id": "uefa-villa-psg-counterattack-2026",
+      "batch": "2026-12-13",
+      "pick": true,
+      "score": 4,
+      "title": "Champions League Performance Insights: Aston Villa show counterattacking excellence against Paris Saint-Germain",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA (Steve Holland)",
+      "published": "2026-12-11",
+      "lang": "EN",
+      "kind": "Analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2247f7f3b853-1a4fa885466a-1000--champions-league-performance-insights-aston-villa-show-count/",
+      "topics": [
+        "Perėjimai",
+        "Spaudimas",
+        "Žaidimo modelis"
+      ],
+      "session": false,
+      "why": "Sąmoningai mažiau kamuolio, bet daugiau grėsmės perėjimuose: Villa prieš PSG 14 aukštų perėmimų ir 26 atkovojimai vidurio trečdalyje (abu sezono rekordai), o PSG smūgiavo tik kartą. Tinka planui, kaip naujokas VFA gali žaisti prieš stipresnius Pirmos lygos varžovus.",
+      "summary": "Holland išskiria kriterijus: kada pulti po perėmimo, o kada išlaikyti kamuolį; bėgimų už gynybos laikas; ramybė 1v1; greiti perdavimai, atveriantys antrą ar trečią kamuolį. Rezultatas 1:1. Zonų ir schemų detalių nėra, pratimo nėra."
+    },
+    {
+      "id": "asa-defense-problem-war-2026",
+      "batch": "2026-12-13",
+      "pick": true,
+      "score": 4,
+      "title": "The Defense Problem: Why WAR doesn't work for soccer yet, and what we're learning on the way",
+      "source": "American Soccer Analysis",
+      "author": "Christopher Gerrish",
+      "published": "2026-11-23",
+      "lang": "EN",
+      "kind": "Duomenų analitika",
+      "url": "https://www.americansocceranalysis.com/home/2026/11/23/the-defense-problem-why-war-doesnt-work-for-soccer-yet-and-what-were-learning-on-the-way",
+      "topics": [
+        "Duomenų analitika",
+        "Kontrspaudimas ir rest defence"
+      ],
+      "session": false,
+      "why": "Netikėtas skaičius: perėmimų ir atkovojimų kiekis nepaaiškina nei praleistų įvarčių, nei taškų, o perėjimų, kurie baigiasi be varžovo smūgio, dalis paaiškina 48 % taškų sklaidos. Tai paprasta komandinė metrika, kurią VFA analitikai gali skaičiuoti iš video.",
+      "summary": "Senesnis (20 d.), bet išskirtinis. Duomenys: StatsBomb 360 open data (426 rungtynės) ir NWSL (173 rungtynės). Perdavimai į uždengtas linijas sėkmingi 77 %, į neuždengtas 96,5 %. Ribos: tik 21 komandos sezonas kalibravimui, pozicijos matuojamos tik smūgių momentais (~5 % rungtynių), koreliacija nėra priežastis."
+    },
+    {
+      "id": "uefa-pi-real-madrid-movement-london",
+      "batch": "2026-12-16",
+      "pick": true,
+      "score": 3,
+      "title": "Champions League Performance Insights: The movement behind Real Madrid's London masterclass",
+      "source": "UEFA.com · Game Insights",
+      "author": "UEFA Technical Observers (Rafa Benítez, Steve Holland)",
+      "published": "2026-12-11",
+      "lang": "EN",
+      "kind": "Analizė",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02ac-2247f60def54-8506799c9e2d-1000--champions-league-performance-insights-the-movement-behind-re/",
+      "topics": [
+        "Possession / pozicinis žaidimas",
+        "Perėjimai"
+      ],
+      "session": false,
+      "why": "Kaip puolėjo atsitraukimas į centrą sukuria skaitinį pranašumą ir priverčia gynėjus rinktis, sekti ar likti; tinka puolėjo vaidmeniui VFA modelyje.",
+      "summary": "UEFA techniniai stebėtojai: Mbappé atsitraukimai davė Madridui papildomą žaidėją centre ir sukėlė Arsenal dilemą; įvarčiai iš 1v1 erdvėje (Camavingos bėgimas iš gilumos, Mbappé bėgimai už gynybos); Holland: puolėjas turi priimti kamuolį spaudžiamas ir ištraukti gynėjus. Rotacijų ar duomenų metrikų nėra.",
+      "daily": "2026-12-16"
+    }
+  ],
+  "cadence": "Dienos straipsnis d. d. rytą · papildymas sk. 20:13"
+}

@@ -1,0 +1,776 @@
+{
+ "tasks": {
+  "T-111": {
+   "where": "tasks",
+   "title": "Nusiųsti Simui (U17) kontraktą susipažinimui",
+   "deadline": "2026-12-21",
+   "prio": "🔴 DO",
+   "status": "Atvira: suderinta su mama 12-17 (Robertas 12-17) · sprendimas T-096: TAIP; nepilnametis: kitos detalės ne čia (Z4)"
+  },
+  "T-061": {
+   "where": "tasks",
+   "title": "LFF I lygos licencija 2027",
+   "deadline": "2027-02-05",
+   "prio": "🔴 DO",
+   "status": "Vyksta (Robertas 12-17): nefinansiniai dokumentai beveik paruošti, pateikimas MyComet pirmadienį 12-21 (terminas 01-11). Stadionas VFA-Hanner tinka (kalbėta su Karoliu Dieniniu, LFF, 12-17). Liko: finansai (Jurgita) iki 02-05, LK sprendimas 02-17 · Formos ir sąrašas: 05_FOOTBALL/lff_i_lyga_2027/README.md; dalys T-062–T-070; teikiama per LFF MyComet"
+  },
+  "T-008": {
+   "where": "tasks",
+   "title": "IDP: individualūs žaidėjų planai",
+   "deadline": "–",
+   "prio": "🔴 DO",
+   "status": "Vyksta: rengiama kartu su Claude (Robertas 12-03) · failai: 05_FOOTBALL/individualus_planas/"
+  },
+  "T-095": {
+   "where": "tasks",
+   "title": "Peržiūra: Lukas (Transinvest), sprendimas",
+   "deadline": "2026-12-18",
+   "prio": "🟠 PLAN",
+   "status": "Preliminariai NE (Robertas 12-17); galutinis sprendimas 12-18 · 2005 m. gim., vidurio gynėjas, kairė koja; peržiūra nuo 11-30; susiję T-031"
+  },
+  "T-006": {
+   "where": "tasks",
+   "title": "Vieversio šventės",
+   "deadline": "2027-01-04",
+   "prio": "🟠 PLAN",
+   "status": "Nukelta į sausį (Robertas 11-28) · maniežas: T-094"
+  },
+  "T-094": {
+   "where": "tasks",
+   "title": "Parašyti Justinai (Active Vilnius) dėl Žirmūnų maniežo",
+   "deadline": "2027-01-04",
+   "prio": "🟠 PLAN",
+   "status": "Atvira (iš Roberto komentaro 11-28) · Vieversio šventėms (T-006)"
+  },
+  "T-058": {
+   "where": "tasks",
+   "title": "Erasmus+ 2027: dalyvauti ar ne",
+   "deadline": "2027-01-05",
+   "prio": "🟠 PLAN",
+   "status": "Nukelta: Robertas pats nerašys (12-14). 01-05 priminimas: nuspręsti, ar dalyvaujam ir kas rašo (terminai patikrinti 12-14) · terminai: sporto personalo mobilumas 2027-02-11 12:00; partnerystės 2027-03-09"
+  },
+  "T-092": {
+   "where": "tasks",
+   "title": "Investicijos: likęs 2-osios įnašo dalies įnašas ([€])",
+   "deadline": "2027-01-05",
+   "prio": "🟠 PLAN",
+   "status": "12-10 įvykdyta [€]; likę [€] sausio pradžioje (Robertas 12-10) · Global 50 / Europe 25 / EM 25; suma decisions.json"
+  },
+  "T-064": {
+   "where": "tasks",
+   "title": "LFF licencija: personalo dokumentai (P.01–P.24)",
+   "deadline": "2027-01-11 17:00",
+   "prio": "🟠 PLAN",
+   "status": "Beveik paruošta, pateikti 12-21 (Robertas 12-17); P.10 įvykdytas (Robertas, UEFA Pro) · forma, sutartys, diplomai (vyr. treneris UEFA A, asistentas UEFA B, jaunimo vadovas UEFA B)"
+  },
+  "T-065": {
+   "where": "tasks",
+   "title": "LFF licencija: sporto kriterijai (S.01–S.11)",
+   "deadline": "2027-01-11 17:00",
+   "prio": "🟠 PLAN",
+   "status": "Beveik paruošta, pateikti 12-21 (Robertas 12-17) · jaunimo ugdymo programa, jaunimo komandos (2×U14–U21, 1×U11–U13, 1×<U10), medicininė patikra TS 03.1"
+  },
+  "T-066": {
+   "where": "tasks",
+   "title": "LFF licencija: infrastruktūra ir stadionas",
+   "deadline": "2027-01-11 17:00",
+   "prio": "🟠 PLAN",
+   "status": "Stadionas VFA-Hanner tinka I lygai (kalbėta su Karoliu Dieniniu, LFF, 12-17); dokumentai beveik paruošti, pateikti 12-21 · VFA-Hanner stadionas (LFF patvirtinimas, ≥500 sėdimų, dengti suolai 2×20), treniruočių bazės sutartis, saugos strategija, evakuacijos planas"
+  },
+  "T-067": {
+   "where": "tasks",
+   "title": "LFF licencija: vaikų ir jaunimo apsaugos strategija (SA.04)",
+   "deadline": "2027-01-11 17:00",
+   "prio": "🟠 PLAN",
+   "status": "Beveik paruošta, pateikti 12-21 (Robertas 12-17) · LFF šablonas"
+  },
+  "T-037": {
+   "where": "tasks",
+   "title": "Draugiškos: Transinvest A – Vilnius FA, Rato arena, 19:00 (teisėjai mūsų)",
+   "deadline": "2027-01-16",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta"
+  },
+  "T-109": {
+   "where": "tasks",
+   "title": "Draugiškos: Paide B – Vilnius FA, Paide (Estija), 01-22 19:30 + bendradarbiavimo susitikimas (išvyka 01-22–23)",
+   "deadline": "2027-01-22",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta (Robertas 12-15)"
+  },
+  "T-038": {
+   "where": "tasks",
+   "title": "Draugiškos: Skanstes SK – Vilnius FA, Rimi Olympic Center, 14:00",
+   "deadline": "2027-01-30",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta"
+  },
+  "T-041": {
+   "where": "tasks",
+   "title": "Draugiškos: FC Elva – Vilnius FA, Viljandi, 19:00",
+   "deadline": "2027-02-06",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta (sutarta 12-02, galutiniame grafike 12-15) · išvyka; nakvynė Verevi Motell; logistika 05_FOOTBALL/vfa_draugiskos_2027.md"
+  },
+  "T-039": {
+   "where": "tasks",
+   "title": "Draugiškos: Vilnius FA – RFS 2, Vilnius, Sportima; pradžios laikas neaiškus",
+   "deadline": "2027-02-13",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta; maniežas Sportima (12-15); laikas neaiškus"
+  },
+  "T-069": {
+   "where": "tasks",
+   "title": "LFF licencija: Licencijavimo komiteto sprendimas",
+   "deadline": "2027-02-17",
+   "prio": "🟠 PLAN",
+   "status": "Laukia T-063–T-068 · apeliacija iki ALK 02-24, mokestis [€]"
+  },
+  "T-110": {
+   "where": "tasks",
+   "title": "Draugiškos: Ataka – Vilnius FA, Žirmūnai, 14:30",
+   "deadline": "2027-02-20",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta (Robertas 12-15)"
+  },
+  "T-060": {
+   "where": "tasks",
+   "title": "Rungtynės: Vilnius FA – Garliava, Vilnius (VFA namuose); pradžios laikas neaiškus",
+   "deadline": "2027-02-27",
+   "prio": "🟠 PLAN",
+   "status": "Patvirtinta (Robertas, 2026-11-25); laikas neaiškus"
+  },
+  "T-043": {
+   "where": "tasks",
+   "title": "Draugiškos 03-03: rasti varžovą",
+   "deadline": "2027-03-03",
+   "prio": "🟠 PLAN",
+   "status": "Atvira · laisva data; 05_FOOTBALL/vfa_draugiskos_2027.md"
+  },
+  "T-044": {
+   "where": "tasks",
+   "title": "Draugiškos 03-10: rasti varžovą",
+   "deadline": "2027-03-10",
+   "prio": "🟠 PLAN",
+   "status": "Atvira · laisva data; 05_FOOTBALL/vfa_draugiskos_2027.md"
+  },
+  "T-070": {
+   "where": "tasks",
+   "title": "LFF licencija: stebėsenos kriterijų dokumentacija (2027-04-15, vėliau 07-15 ir 10-15)",
+   "deadline": "2027-04-15",
+   "prio": "🟠 PLAN",
+   "status": "Laukia licencijos"
+  },
+  "T-002": {
+   "where": "tasks",
+   "title": "Draugiškos 2027: bendras planas (liko kovo 3 ir 10 d.)",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Vyksta · sausis–vasaris sutvarkyta 12-15; kovo datos: T-043, T-044; 05_FOOTBALL/vfa_draugiskos_2027.md"
+  },
+  "T-007": {
+   "where": "tasks",
+   "title": "BePro kameros",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Nukelta į ateitį, šiuo metu nedaroma (Robertas 12-02)"
+  },
+  "T-010": {
+   "where": "tasks",
+   "title": "Turnyro susitikimas: struktūra",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-011": {
+   "where": "tasks",
+   "title": "SPA tėvams",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-015": {
+   "where": "tasks",
+   "title": "Poreikis: GPS, TV su stovu į rūbinę",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "GPS įsigyti (12-03); dabar integruojama į sistemą ir rungtynių ataskaitas. TV su stovu į rūbinę: atvira"
+  },
+  "T-017": {
+   "where": "tasks",
+   "title": "Suomijos renginys: parašyti datas",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-018": {
+   "where": "tasks",
+   "title": "Narbekovas: registracija",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-019": {
+   "where": "tasks",
+   "title": "Švenčionys: derinama sutartis (atidėta, laukiam jų skambučio)",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atidėta: Švenčionys nori organizuoti viešąjį pirkimą, VFA tai nelabai tinka; laukiam jų skambučio (Robertas 12-14)"
+  },
+  "T-021": {
+   "where": "tasks",
+   "title": "Skalbyklė ir rūbinė",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira · kontaktas Roberto užrašuose"
+  },
+  "T-023": {
+   "where": "tasks",
+   "title": "Philipp / e-knyga: gal socialinių tinklų turinys?",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-024": {
+   "where": "tasks",
+   "title": "Baltijos turnyras",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-025": {
+   "where": "tasks",
+   "title": "Monkey.eu",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-026": {
+   "where": "tasks",
+   "title": "Nico Bloom dėl Martyno",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-027": {
+   "where": "tasks",
+   "title": "Substack?",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-028": {
+   "where": "tasks",
+   "title": "E-parduotuvė: kojinės, maikutės, dėkliukai",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-029": {
+   "where": "tasks",
+   "title": "Posūkiai su kamuoliu",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-030": {
+   "where": "tasks",
+   "title": "Sužiūrėti trenerius ir vaikų skaičių",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-031": {
+   "where": "tasks",
+   "title": "Potencialių žaidėjų sistema",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-032": {
+   "where": "tasks",
+   "title": "Finansinė ataskaita su auditu",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Vyksta (ruošiama)"
+  },
+  "T-033": {
+   "where": "tasks",
+   "title": "Sistema: tvarkaraštis, atostogos, darbo krūviai",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-034": {
+   "where": "tasks",
+   "title": "Auklėtinių (užaugintų žaidėjų) istorijos",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-035": {
+   "where": "tasks",
+   "title": "Europiniai projektai",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-036": {
+   "where": "tasks",
+   "title": "FIFA centras",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira"
+  },
+  "T-059": {
+   "where": "tasks",
+   "title": "Erasmus+ 2027: VFA paraiška (jei dalyvaujam)",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Nukelta (T-058): jei dalyvaujam, reikia, kas parašytų paraišką · pagal T-058; remtis dabartiniu VFA Erasmus+ projektu"
+  },
+  "T-104": {
+   "where": "tasks",
+   "title": "Wroclaw Winter Cup: išlaidos ir logistika",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira (Robertas 12-10) · susiję T-100"
+  },
+  "T-107": {
+   "where": "tasks",
+   "title": "Pritraukti Matą C. (Fortūna) į VFA",
+   "deadline": "–",
+   "prio": "🟠 PLAN",
+   "status": "Atvira (Robertas 12-10) · 2012 m. gim.; nepilnametis: kitos detalės ne čia (Z4); susiję T-031"
+  },
+  "T-022": {
+   "where": "tasks",
+   "title": "Peržiūrėti Vilniaus 2026 sporto projektų konkurso rezultatus",
+   "deadline": "–",
+   "prio": "Patikslinti",
+   "status": "Atvira · [nuoroda](https://vilnius.lt/naujienos/skelbiami-2026-metu-biudzeto-lesomis-remiamu-sporto-projektu-konkurso-rezultatai)"
+  },
+  "T-001": {
+   "where": "tasks",
+   "title": "Svoris, sportas, mažiau cukraus",
+   "deadline": "–",
+   "prio": "🔁 Įprotis",
+   "status": "Nuolat (sekama, į „Darau šiandien“ nesiūloma)"
+  },
+  "T-057": {
+   "where": "tasks",
+   "title": "Kasdien skaityti knygą (žymėti skaitymo dienas)",
+   "deadline": "–",
+   "prio": "🔁 Įprotis",
+   "status": "Vykdoma: kasdien po 1 knygos skyrių (Robertas 11-29); skaitė ✓ (11-24, 11-29)"
+  },
+  "T-014": {
+   "where": "delegation",
+   "title": "Projektų ataskaitos (VFA, pradinis terminas 11-20)",
+   "deadline": "2026-12-18",
+   "prio": "",
+   "status": "Juda; šią savaitę baigti (Robertas 12-14)"
+  },
+  "T-063": {
+   "where": "delegation",
+   "title": "LFF I lygos licencija, teisiniai L.01–L.06: formos TL 01.1, TL 03.1, TL 04.1–04.4, įstatai, registrų išrašas, LFF narystė",
+   "deadline": "2027-01-11 17:00",
+   "prio": "",
+   "status": "Perduota 11-25; vidinis tikslas 01-04"
+  },
+  "T-068": {
+   "where": "delegation",
+   "title": "LFF I lygos licencija, finansai F.01–F.05: 2026 m. metinės ataskaitos (PNAA), skolų lentelės, vadovybės pareiškimai, perspektyvinė FA (pagrindinei komandai ≥60 tūkst. EUR, pagrįsta sutartimis)",
+   "deadline": "2027-02-05 17:00",
+   "prio": "",
+   "status": "Perduota 11-25; biudžeto sutartis pradėti rinkti gruodį"
+  },
+  "T-102": {
+   "where": "delegation",
+   "title": "Įrašai apie ekranų žalą ir nutukimą (VFA turinys)",
+   "deadline": "2027-01-05",
+   "prio": "",
+   "status": "Nukelta po Naujųjų: priminti Deimantai sausio pradžioje (Robertas 12-10)"
+  },
+  "T-103": {
+   "where": "delegation",
+   "title": "Stelažas filmavimui (VFA)",
+   "deadline": "2027-01-05",
+   "prio": "",
+   "status": "Nukelta po Naujųjų, iki tol niekas nepadarys (Robertas 12-10)"
+  },
+  "T-003": {
+   "where": "archive",
+   "title": "Suplanuoti pasimatymą",
+   "deadline": "–",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-29: pasimatymas suplanuotas"
+  },
+  "T-004": {
+   "where": "archive",
+   "title": "British school sąskaita: patikrinti, už kiek kartų išrašyti, tada išsiųsti",
+   "deadline": "2026-11-24",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24: sąskaita išsiųsta British school"
+  },
+  "T-012": {
+   "where": "archive",
+   "title": "Domis: [€] + 70 arbata, Šiauliai",
+   "deadline": "–",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-08 (Robertas)"
+  },
+  "T-013": {
+   "where": "archive",
+   "title": "Kaukeno fondas: dovana bus įteikta Akademijos Kalėdiniame vakarėlyje; 11-24 aptarti su Tomu Beinoravičiumi",
+   "deadline": "2026-11-25",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-25: aptarta su Tomu Beinoravičiumi 11:00"
+  },
+  "T-020": {
+   "where": "archive",
+   "title": "Pasiruošti LFF konferencijai (12-07–12-08)",
+   "deadline": "2026-12-07",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-02: viskas paruošta (Robertas). Konferencija baigėsi 12-08, labai įdomi; Robertas atsiųs nuotraukas, iš kurių reikės ištraukti informaciją"
+  },
+  "T-047": {
+   "where": "archive",
+   "title": "VFA 11x11 susirinkimas: kiti treneriai pristato savo sezono reportus (Robertas savo parodė 11-23)",
+   "deadline": "2026-11-30 13:00",
+   "prio": "✅ DONE",
+   "status": "Atlikta: susirinkimas įvyko ir gerai pavyko (Robertas 12-08)"
+  },
+  "T-048": {
+   "where": "archive",
+   "title": "Nupirkti spurgų ar bandelių 11x11 susirinkimui (pažadėta 11-23)",
+   "deadline": "2026-11-30 13:00",
+   "prio": "✅ DONE",
+   "status": "Atlikta: susirinkimas įvyko (Robertas 12-08)"
+  },
+  "T-049": {
+   "where": "archive",
+   "title": "Paskambinti Active Vilnius vadovui ir rezervuoti ledą",
+   "deadline": "2026-11-24",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24: paskambinta, gautas kontaktas, parašyta (kolegos įtraukti); norima gruodžio 15 d. Patvirtinimas: T-056"
+  },
+  "T-051": {
+   "where": "archive",
+   "title": "Rytinė treniruotė 07:00 (dienos pradžia; kalendoriuje nėra)",
+   "deadline": "2026-11-24 07:00",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24"
+  },
+  "T-052": {
+   "where": "archive",
+   "title": "Italijos turnyrai (2015, 2017, 2018 m. gim.): suderinti su organizatoriais",
+   "deadline": "2026-11-24",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24"
+  },
+  "T-053": {
+   "where": "archive",
+   "title": "Sezono uždarymo vakaras (antradienis 12-01): restoranas",
+   "deadline": "2026-12-01",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24: restoranas suderintas"
+  },
+  "T-054": {
+   "where": "archive",
+   "title": "LFF atstovas įteikti apdovanojimus uždarymo vakare 12-01",
+   "deadline": "2026-12-01",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-24: LFF patvirtino atvykimą"
+  },
+  "T-055": {
+   "where": "archive",
+   "title": "Užsakyti 6 graviruotus prizus uždarymo vakarui (vieno dizaino; nominacijos: sezono žaidėjas, jaunasis, labiausiai patobulėjęs, vertybių prizas, rezultatyviausias, geležinis žmogus)",
+   "deadline": "2026-11-25",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-29: prizai užsakyti"
+  },
+  "T-056": {
+   "where": "archive",
+   "title": "Ledas gruodžio 15 d.: gauti Active Vilnius patvirtinimą (po T-049 laiško)",
+   "deadline": "2026-11-25",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-25: ledas užsakytas 12-15, 17:00–20:30; tą dieną ir Akademijos kolektyvo Kalėdos (vieta tikslinama)"
+  },
+  "T-062": {
+   "where": "archive",
+   "title": "LFF licencija: paskirti atsakingus už kriterijų grupes (teisė, personalas, sportas, infrastruktūra, finansai) ir patikrinti MyComet paraišką (LFF paketas iki 12-06)",
+   "deadline": "2026-12-08",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-25: teisė Martynas, personalas/sportas/infrastruktūra/tvarumas Robertas su Tomu Staniūnu ir Darvydu, finansai Jurgita; stadionas VFA-Hanner"
+  },
+  "T-091": {
+   "where": "archive",
+   "title": "Investicijos: 1-oji įnašo dalis Swedbank programėlėje (Edge Global 50 %, Europe 25 %, EM 25 %; sumos `06_INVESTMENTS/decisions.json` → new_money.approved_plan). Revolut ir MRVL neliesti",
+   "deadline": "2026-11-30",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-30: nupirkta pagal planą"
+  },
+  "T-093": {
+   "where": "archive",
+   "title": "Atsakyti dėl Rokiškio (Mindaugas Veikšys, Rokiškio futbolo akademija + II lygos komanda; `05_FOOTBALL/rokiskis_partneryste_2026.md`)",
+   "deadline": "2026-11-29",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-29: atsakymas su pristatymu ir preliminariu biudžetu išsiųstas"
+  },
+  "T-099": {
+   "where": "archive",
+   "title": "Parašyti Dambrauskui dėl konferencijos (Daniel paprašė; Robertas jiems padeda)",
+   "deadline": "2026-11-30",
+   "prio": "✅ DONE",
+   "status": "Atlikta 11-30: parašyta, laukiama atsakymo"
+  },
+  "T-045": {
+   "where": "archive",
+   "title": "Paprašyti Deimantos užsakyti transportą į Kauną (KŽ B draugiškos 12-12, 10:00)",
+   "deadline": "2026-12-09",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-09: autobusas užsakytas, išvykimas 12-12 07:15"
+  },
+  "T-097": {
+   "where": "archive",
+   "title": "Rokiškis: pasiruošti susitikimui 12-09 Rokiškyje su meru (pasiūlymas ir biudžetas `05_FOOTBALL/rokiskis_partneryste_2026.md`; galima paruošti 60 tūkst. EUR valdymo eilutės išskaidymą ir II lygos komandos biudžeto rėžius)",
+   "deadline": "2026-12-08",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-09: pasiruošta, susitikimas įvyko (T-098)"
+  },
+  "T-098": {
+   "where": "archive",
+   "title": "Susitikimas Rokiškyje su meru ir Mindaugu Veikšiu: VFA partnerystė (akademija + II lygos komanda), laikas nenustatytas",
+   "deadline": "2026-12-09",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-09: gerai praėjo, daug žmonių; pristatėme ir aptarėme. Toliau biudžetas T-106 (Robertas 12-10)"
+  },
+  "T-046": {
+   "where": "archive",
+   "title": "Pirmosios komandos team manager pozicija: Gabrielius Nikonovas pateikia lūkesčius, tada sprendžiame toliau (detalės ne čia, Z4)",
+   "deadline": "2026-12-10",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-10: su Gabrieliumi sutarta, jis pirmosios komandos team manager (Robertas 12-10)"
+  },
+  "T-101": {
+   "where": "archive",
+   "title": "Paklausti Tomo Staniūno, kaip sekasi Wroclaw Winter Cup planavimas (T-100)",
+   "deadline": "2026-12-10",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-10: Tomas S. atsakė, Robertas atsakė. Toliau T-104"
+  },
+  "T-009": {
+   "where": "archive",
+   "title": "Augustės atlyginimas (suma Roberto užrašuose)",
+   "deadline": "–",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-10: su Auguste pakalbėta (Robertas 12-10)"
+  },
+  "T-005": {
+   "where": "archive",
+   "title": "Draugiškos: Kauno Žalgiris B – Vilnius FA, Kaunas, 10:00 (transportas: T-045, išvykimas 07:15)",
+   "deadline": "2026-12-12",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-11: rungtynės ir autobusas suderinti, išvykstame 07:15 (Robertas 12-11)"
+  },
+  "T-105": {
+   "where": "archive",
+   "title": "Kolektyvo Kalėdos 12-15 (Shinzo baras): išsiaiškinti dėl gėrimų (T-090)",
+   "deadline": "2026-12-15",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-11: gėrimai suderinti, maistas užsakytas (Robertas 12-11)"
+  },
+  "T-016": {
+   "where": "archive",
+   "title": "Sportland atletai: fotosesija, Panoramos Sportland",
+   "deadline": "2026-12-14 15:00",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-14: atrinkti 5 vaikai, nufotografuoti (Robertas 12-14)"
+  },
+  "T-108": {
+   "where": "archive",
+   "title": "Kolektyvo Kalėdos 12-15: gėrimai, maistas; Kaukėno fondo vaiko staigmena (T-013)",
+   "deadline": "2026-12-15",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-14: gėrimai ir maistas užsakyti; dovana (telefonas ir kompiuteris) nupirkta (Robertas 12-14)"
+  },
+  "T-106": {
+   "where": "archive",
+   "title": "Rokiškis: paruošti partnerystės biudžetą (akademija + II lygos komanda; pagrindas `05_FOOTBALL/rokiskis_partneryste_2026.md`)",
+   "deadline": "–",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-14: galutinė Roberto Excel versija (`05_FOOTBALL/rokiskis_biudzetas/Rokiskis_VFA_biudzetas_2027-2031_Roberto_versija.xlsx`); susitikimas su Mindaugu praėjo gerai (Robertas 12-14)"
+  },
+  "T-040": {
+   "where": "archive",
+   "title": "Draugiškos 2027-01-23: rasti varžovą",
+   "deadline": "2027-01-23",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-15: varžovas Paide B (Estija), rungtynės 01-22, T-109"
+  },
+  "T-042": {
+   "where": "archive",
+   "title": "Draugiškos 2027-02-20: rasti varžovą",
+   "deadline": "2027-02-20",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-15: varžovas Ataka, rungtynės T-110"
+  },
+  "T-050": {
+   "where": "archive",
+   "title": "Peržiūrėti Vilniaus maniežus ir rezervuoti vieną RFS 2 rungtynėms (2027-02-13)",
+   "deadline": "–",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-15: maniežas Sportima (Roberto galutinis grafikas)"
+  },
+  "T-096": {
+   "where": "archive",
+   "title": "Peržiūra: Simas, Lietuvos U17 rinktinės žaidėjas, peržiūroje nuo 12-08 (nepilnametis: kitos detalės ne čia, Z4). Po peržiūros: sprendimas (susiję T-031)",
+   "deadline": "2026-12-18",
+   "prio": "✅ DONE",
+   "status": "Atlikta 12-17: sprendimas TAIP, suderinta su mama; kontraktas siunčiamas 12-21 (T-111)"
+  },
+  "T-090": {
+   "where": "archive",
+   "title": "Akademijos kolektyvo Kalėdos 12-15 (po ledo 17:00–20:30): salė, meniu, avansas",
+   "deadline": "2026-12-10",
+   "prio": "",
+   "status": "Atlikta 12-10: vieta Shinzo baras, maistas užsakytas; gėrimai T-105 (Robertas 12-10)"
+  },
+  "T-100": {
+   "where": "archive",
+   "title": "Wroclaw Winter Cup planavimas",
+   "deadline": "2026-12-10",
+   "prio": "",
+   "status": "Atlikta 12-10: Tomas S. atsakė, planavimas toliau T-104 (Robertas 12-10)"
+  }
+ },
+ "goals": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "05",
+  "06"
+ ],
+ "findings": [
+  "a7fd2773bcfa2b7a",
+  "db813cdfd31dfad8",
+  "5b9a17ca4242d316",
+  "e23843ca23ede358",
+  "d1d9aaeeb65717f2",
+  "2fdadbfca38ac67a",
+  "13339c67f07bb333",
+  "e2138ac8dfa40870",
+  "759350bdb5059b3c",
+  "ebf19e24128d33cf",
+  "a1904ed5b91b4065",
+  "556919d55f3abbc0",
+  "49f17ec2d77481ed",
+  "b144dd719b2748ec",
+  "bd7bc1f063e55004",
+  "380b41a0881b1bcc",
+  "db95c64fb5baef0d",
+  "fbf662dd3c65f6a1",
+  "1325bc84c0392542"
+ ],
+ "workflows": [
+  "W13_INVEST_DAILY",
+  "W14_FOOTBALL_READING",
+  "W1_EXECUTIVE_BRIEF",
+  "W4_INVEST_WEEKLY",
+  "W5_RADAR",
+  "W6_MONTHLY_PORTFOLIO"
+ ],
+ "files": [
+  ".pytest_cache/README.md",
+  "00_KUR_KAS_YRA.md",
+  "00_MASTER_BLUEPRINT_V1.md",
+  "01_EXECUTIVE_OFFICE/README.md",
+  "01_EXECUTIVE_OFFICE/archyvas/_kopija_2026-12-09/delegation.md",
+  "01_EXECUTIVE_OFFICE/archyvas/_kopija_2026-12-09/priorities.md",
+  "01_EXECUTIVE_OFFICE/archyvas/_kopija_2026-12-09/tasks.md",
+  "01_EXECUTIVE_OFFICE/archyvas/atlikta_2026.md",
+  "01_EXECUTIVE_OFFICE/asmeninis_privatu_emocinis_samoningumas.md",
+  "01_EXECUTIVE_OFFICE/calendar_week.json",
+  "01_EXECUTIVE_OFFICE/decision_journal.md",
+  "01_EXECUTIVE_OFFICE/delegation.md",
+  "01_EXECUTIVE_OFFICE/goal_reviews.jsonl",
+  "01_EXECUTIVE_OFFICE/goal_tracking.md",
+  "01_EXECUTIVE_OFFICE/goals.md",
+  "01_EXECUTIVE_OFFICE/idejos_ir_saviugda.md",
+  "01_EXECUTIVE_OFFICE/priorities.md",
+  "01_EXECUTIVE_OFFICE/svajones.md",
+  "01_EXECUTIVE_OFFICE/tasks.md",
+  "01_EXECUTIVE_OFFICE/zmones.md",
+  "01_IMPLEMENTATION_STATE.md",
+  "02_WORKFLOW_REGISTRY.md",
+  "03_ACTIVATION_AND_CONFIGURATION.md",
+  "04_CAREER/mokymasis_uefa_pro.md",
+  "04_CAREER/opportunity_registry.md",
+  "04_CAREER/rinku_prioritetai_2027-2029.md",
+  "04_CAREER/stiprybes_cliftonstrengths.md",
+  "04_SECURITY_AND_PERMISSIONS.md",
+  "04_SECURITY_S014_FINANSU_KOPIJOS.md",
+  "05_FOOTBALL/README.md",
+  "05_FOOTBALL/individualus_planas/README.md",
+  "05_FOOTBALL/lff_i_lyga_2027/README.md",
+  "05_FOOTBALL/mikrociklai/archyvas_2025_2026.json",
+  "05_FOOTBALL/mikrociklai/zaidejai.json",
+  "05_FOOTBALL/mikrociklai/zaidimo_modelis.json",
+  "05_FOOTBALL/rokiskis_partneryste_2026.md",
+  "05_FOOTBALL/rungtyniu_ataskaita/duomenu_laukai_analitikams.md",
+  "05_FOOTBALL/skaitykla.json",
+  "05_FOOTBALL/trenerio_filosofija_prezentacija.md",
+  "05_FOOTBALL/trenerio_metodika.md",
+  "05_FOOTBALL/vfa_draugiskos_2027.md",
+  "05_FOOTBALL/vfa_istorija_2020-2025.md",
+  "05_FOOTBALL/vfa_ivykiai_2026.md",
+  "05_FOOTBALL/vfa_pristatymas_2026.md",
+  "05_INVESTMENT_SYSTEM_SPEC.md",
+  "06_INVESTMENTS/IPS_DRAFT.md",
+  "06_INVESTMENTS/PORTFOLIO_ONBOARDING.md",
+  "06_INVESTMENTS/PORTFOLIO_REVIEW_2026-11-22.md",
+  "06_INVESTMENTS/account_updates.json",
+  "06_INVESTMENTS/agent_state.json",
+  "06_INVESTMENTS/decisions.json",
+  "06_INVESTMENTS/decisions_state.json",
+  "06_INVESTMENTS/fi_config.template.json",
+  "06_INVESTMENTS/instrument_profiles.json",
+  "06_INVESTMENTS/ips_limits.template.json",
+  "06_INVESTMENTS/ips_variants.json",
+  "06_INVESTMENTS/market_moves.json",
+  "06_INVESTMENTS/net_worth.json",
+  "06_INVESTMENTS/portfolio_summary.json",
+  "06_INVESTMENTS/snapshots/2026-11-22.json",
+  "06_INVESTMENTS/snapshots/2026-11-30.json",
+  "06_INVESTMENTS/watchlist.json",
+  "06_TEST_RESULTS.md",
+  "07_AUTOMATIONS/prompts/W13_invest_daily.md",
+  "07_AUTOMATIONS/prompts/W14_football_reading.md",
+  "07_AUTOMATIONS/prompts/W1_executive_brief.md",
+  "07_AUTOMATIONS/prompts/W4_investment_weekly.md",
+  "07_AUTOMATIONS/prompts/W5_radar.md",
+  "07_AUTOMATIONS/prompts/W6_monthly_portfolio.md",
+  "07_AUTOMATIONS/prompts/_COMMON_RULES.md",
+  "07_AUTOMATIONS/schedules.json",
+  "07_AUTOMATIONS/status_board.json",
+  "07_COST_AND_MAINTENANCE.md",
+  "08_DECISION_LOG.md",
+  "08_EVALUATIONS/W1_14D_TEST.md",
+  "08_EVALUATIONS/findings.jsonl",
+  "08_EVALUATIONS/run_log.jsonl",
+  "08_EVALUATIONS/sample_runs/2026-11-21_W1_brief_TEST.md",
+  "08_EVALUATIONS/sample_runs/2026-11-21_W4_invest_TEST.md",
+  "08_EVALUATIONS/sample_runs/2026-11-21_W5_radar_TEST.md",
+  "08_EVALUATIONS/sample_runs/2026-11-21_risk_engine_SYNTHETIC.md",
+  "08_EVALUATIONS/sample_runs/2026-11-22_hub_search_DESKTOP_DOWNLOADS.md",
+  "08_EVALUATIONS/sample_runs/2026-11-22_hub_search_MAC_TEST.md",
+  "08_EVALUATIONS/sample_runs/2026-11-22_hub_search_TEST.md",
+  "08_EVALUATIONS/value_log.jsonl",
+  "09_CHATGPT_HANDOVER.md",
+  "10_NEXT_ACTIONS.md",
+  "CLAUDE.md",
+  "tests/fixtures/limits_test_approved.json"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "_note": "Tik skaitymui: Google Calendar įvykiai šiandien + 7 d., tik laikas ir pavadinimas. Rašo W1 kiekvieną rytą (ir Claude pokalbyje). Z4: individualių treniruočių žaidėjų vardai nerašomi. Command Center mini kalendorius skaito šį failą.",
+  "generated_at": "2026-12-18T04:55:00Z",
+  "source": "Google Calendar (primary), tik skaitymas",
+  "range": {
+    "from": "2026-12-18",
+    "to": "2026-12-25"
+  },
+  "events": [
+    {
+      "date": "2026-12-19",
+      "start": "16:00",
+      "end": "17:00",
+      "title": "Imtynės"
+    },
+    {
+      "date": "2026-12-20",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Masažas"
+    },
+    {
+      "date": "2026-12-21",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "VFA 11x11 meet"
+    },
+    {
+      "date": "2026-12-21",
+      "start": "13:00",
+      "end": "14:00",
+      "title": "Meet Estija"
+    },
+    {
+      "date": "2026-12-21",
+      "start": "17:00",
+      "end": "18:00",
+      "title": "Meet analitikai"
+    },
+    {
+      "date": "2026-12-22",
+      "start": "08:10",
+      "end": "09:10",
+      "title": "Sportas pas Edgarą"
+    },
+    {
+      "date": "2026-12-22",
+      "start": "10:15",
+      "end": "11:15",
+      "title": "Komandinė treniruotė"
+    },
+    {
+      "date": "2026-12-23",
+      "start": "15:00",
+      "end": "16:00",
+      "title": "Individuali treniruotė"
+    },
+    {
+      "date": "2026-12-23",
+      "start": "17:45",
+      "end": "18:45",
+      "title": "Individuali treniruotė"
+    },
+    {
+      "date": "2026-12-24",
+      "start": "08:00",
+      "end": "09:00",
+      "title": "Sportas pas Edgarą"
+    }
+  ]
+}

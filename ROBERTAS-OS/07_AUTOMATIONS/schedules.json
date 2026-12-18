@@ -1,0 +1,77 @@
+{
+  "_note": "Tvarkaraščiai Europe/Vilnius laiku. status: Testuojama = suplanuota ir paleidžiama, turinys netikrintas. Minutės ne :00, kad paleidimas nevėluotų.",
+  "delivery": "Claude debesies suplanuota užduotis: kiekvienas paleidimas = nauja tema (thread) Robertas OS projekte + push; ataskaita įrašoma į reports/. Kūrimas patikrintas 2026-11-22 (W0).",
+  "workflows": {
+    "W1_EXECUTIVE_BRIEF": {
+      "cron_vilnius": "52 6 * * 1-5",
+      "prompt_file": "prompts/W1_executive_brief.md",
+      "enabled": true,
+      "max_gap_hours": 80,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "includes": [
+        "W2 pirmadienio savaitės planas",
+        "W3 penktadienio savaitės apžvalga",
+        "sistemos būklės eilutė"
+      ],
+      "scheduled_task_id": "trig_01UDjQiHyDkMa35KP8huPoyk",
+      "pilot_start": "2026-11-22",
+      "note": "Google Calendar priskirtas užduočiai 2026-11-22 16:55 UTC (patikrinta get_trigger). Ar briefas tikrai skaito įvykius, bus patikrinta 11-23. 14 d. testas 2026-11-23–2026-12-06."
+    },
+    "W4_INVEST_WEEKLY": {
+      "cron_vilnius": "47 17 * * 0",
+      "prompt_file": "prompts/W4_investment_weekly.md",
+      "enabled": true,
+      "max_gap_hours": 170,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "scheduled_task_id": "trig_013wcQep1TVwJb5QrACiPToH",
+      "pilot_start": "2026-11-22",
+      "note": "1 suplanuotas paleidimas 2026-11-22; turinio kokybė netikrinta."
+    },
+    "W5_RADAR": {
+      "cron_vilnius": "41 11 * * 3",
+      "prompt_file": "prompts/W5_radar.md",
+      "enabled": true,
+      "max_gap_hours": 170,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "scheduled_task_id": "trig_01GckG2dtDbTexHHPTFFmSjp",
+      "pilot_start": "2026-11-22",
+      "note": "Pirmas suplanuotas paleidimas 2026-11-25; iki šiol tik rankinis."
+    },
+    "W6_MONTHLY_PORTFOLIO": {
+      "cron_vilnius": "43 17 1-7 * 0",
+      "prompt_file": "prompts/W6_monthly_portfolio.md",
+      "enabled": true,
+      "max_gap_hours": 800,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "note": "Įjungta 2026-11-23: duomenys suderinti (snapshot 2026-11-22, IPS B patvirtintas). Vykdoma W4 užduotyje pirmą mėnesio sekmadienį; pirmas 2026-12-06.",
+      "scheduled_task_id": "trig_013wcQep1TVwJb5QrACiPToH",
+      "pilot_start": "2026-12-06"
+    },
+    "W13_INVEST_DAILY": {
+      "cron_vilnius": "23 6 * * 2-6",
+      "prompt_file": "prompts/W13_invest_daily.md",
+      "enabled": true,
+      "max_gap_hours": 80,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "scheduled_task_id": "trig_01UrvUScfn6LGoe6dDDauViZ",
+      "pilot_start": "2026-11-23",
+      "note": "Roberto patvirtinta 2026-11-23. 2026-11-27 Roberto patvirtinimu perkelta iš 23:17 (an–pn) į 06:23 (an–št), kad būtų patvirtintos vakarykštės uždarymo kainos; nauja užduotis, senoji trig_017isTsbrvf88v68gs7aLSdQ išjungta (istorija išsaugota). Kasdien dienos sprendimas iš daily_plan.py."
+    },
+    "W14_FOOTBALL_READING": {
+      "cron_vilnius": "13 20 * * 0",
+      "prompt_file": "prompts/W14_football_reading.md",
+      "enabled": true,
+      "max_gap_hours": 170,
+      "priority_default": "P3",
+      "status": "Testuojama",
+      "note": "Roberto patvirtinta 2026-11-23. Pirmas rinkinys (14 straipsnių) įdėtas rankiniu būdu; pirmas suplanuotas paleidimas 2026-11-29.",
+      "scheduled_task_id": "trig_01C5ZBzZrShUiKERftu23s6g",
+      "pilot_start": "2026-11-29"
+    }
+  }
+}
