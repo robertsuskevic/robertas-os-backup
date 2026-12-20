@@ -23,7 +23,7 @@ Atnaujinta: 2026-12-18. Pakeičia buvusius `01_IMPLEMENTATION_STATE.md`, `02_WOR
 | Command Center | Operational | Nauja navigacija ruošiama kaip peržiūros versija (D5) |
 | Investicijos (`portfolio.py`, `daily_plan.py`, `invest_view.py`, `net_worth.py`, `fi_model.py`) | Operational | Skaičiuoja kodas |
 | Radar (`radar.py`) | Operational | Pasenę, dubliuoti ir su darbu susieti signalai nekelia sprendimo |
-| Atsarginės kopijos (`tools/backup.py`) | Operational | Kasdien per W1; kopija už projekto ribų laukia (D6: reikia sukurti privačią GitHub repozitoriją) |
+| Atsarginės kopijos (`tools/backup.py`) | Operational | Kasdien per W1; už projekto ribų: privati GitHub `robertas-os-backup` be finansų zonos (`tools/offsite_export.py`, kas sekmadienį per W4) |
 | Inventorius (`tools/inventory.py`) | Implemented | Patikra prieš ir po pakeitimų: ar niekas nedingo |
 | Naudos vertinimas (`08_EVALUATIONS/value_log.jsonl`) | Testuojama | Pirmas sekmadienis 2026-12-20 |
 | `risk_engine.py` | Archyvuota 2026-12-18 | Pakeistas `portfolio.py`; kodas ir testai `archyvas/2026-12-18/` |
@@ -38,7 +38,7 @@ Atnaujinta: 2026-12-18. Pakeičia buvusius `01_IMPLEMENTATION_STATE.md`, `02_WOR
 | Google Calendar | Tik skaitymas | W1 kviečia tik `list_events` |
 | Gmail, Drive, Apple Reminders | Neprijungta | – |
 | Roberto Mac | Išjungta (2026-11-22) | – |
-| GitHub | Neprijungta: privati atsarginė repozitorija laukia (D6) | žr. `07_COST_AND_MAINTENANCE.md` 5 sk. |
+| GitHub | Privati atsarginė repozitorija `robertas-os-backup` (D6), atnaujinama kas sekmadienį per W4 | žr. `07_COST_AND_MAINTENANCE.md` 5 sk. |
 
 ## Peržiūra
 2027-01-04 (T-112): kartu su Robertu peržiūrėti tylius paleidimus ir `value_log.jsonl`: ar nieko svarbaus nepraleista, ar pranešimų skaičius tinka.

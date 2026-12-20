@@ -673,6 +673,18 @@ details.ivwarn summary{font-size:13.5px}
 .dd.bad{color:var(--bad)} .dd.warn{color:var(--warn)}
 .dt2{font-size:14px;display:flex;flex-direction:column} .dt2 small{font-size:11.5px;color:var(--tx3)}
 #rfmk:empty{display:none}
+
+.pvbar{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:rgba(230,177,74,.10);color:var(--gold);font-size:12.5px}
+.sysfoot{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06)}
+.sysfoot button{background:none;border:1px solid rgba(255,255,255,.08);color:var(--tx2);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.sysfoot .dot{width:7px;height:7px;box-shadow:none}
+.gsig{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.gsigh{font-size:11.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.gsr{display:flex;gap:8px;align-items:baseline;font-size:13px;padding:4px 0}
+.gsmore{font-size:12.5px;color:var(--gold);cursor:pointer}
+.futg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.futc{margin:0!important;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit}
+.futc span{color:var(--tx3);font-size:12.5px}
 </style>
 
 
@@ -1408,17 +1420,16 @@ V.overview=function(){
     if(row) h+='<div class="rq">Kiek naudingas šiandienos briefas?</div><div class="rbtns">'+[0,1,2,3].map(function(n){return '<button type="button" class="rbtn'+(sc===n?' on':'')+'" data-rate="'+n+'">'+n+'</button>'}).join("")+'</div><div class="rh">0 nenaudingas · 3 labai naudingas'+(sc!=null?' · <b>įvertinta: '+sc+'</b>':'')+'</div>';
     if(showW) h+='<div class="rq" style="margin-top:12px">Kiek valandų briefas sutaupė ar atėmė šią savaitę?</div><div class="rbtns"><input id="rhrs" type="number" step="0.5" inputmode="decimal" placeholder="pvz. 1 arba -0.5" value="'+(wval!=null?esc(String(wval).replace(",",".")):"")+'"><button type="button" class="rbtn wide" data-hrs="'+wk+'">Išsaugoti</button></div>'+(wval!=null?'<div class="rh"><b>įrašyta: '+esc(String(wval))+' val.</b></div>':'');
     return h+'</div>';})();
-  h+=c3+cRate+'<div class="tgrid"><div class="tcol">'+c1+c2+'</div><div class="tcol">'+cL+c4+c6+'</div><div class="tfull">'+c5+'</div></div>';
+  h+=c3+'<div class="tgrid"><div class="tcol">'+c1+c2+'</div><div class="tcol">'+c4+cL+'</div></div>';
 
-  // Žemiau: tikslai
-  h+=sec("Mano tikslai", GOALS.length?'<div class="goals">'+GOALS.map(goalCard).join("")+'</div>'+'<div class="src" style="margin:8px 2px 0">Šaltinis: <code>01_EXECUTIVE_OFFICE/goals.md</code> · progreso rodikliai rodomi tik turint patikimų duomenų</div>'
-       :'<div class="card"><div class="empty">Tikslai neįrašyti (<code>goals.md</code>).</div></div>');
-  h+=workAnalysis(TODAY,dd);
+  if(c6) h+='<div class="dh" style="margin:12px 2px 0"><a data-goto="exec">Tavo žymės ir komentarai: '+fl.length+' →</a></div>';
   return h;
 };
 
 V.exec=function(){
-  var h='<h1>Executive Office</h1><div class="sub">Darbai, delegavimas, terminai, sprendimai. Pildoma tik per pokalbį.</div>';
+  var h='<h1>Darbai</h1><div class="sub">Darbai, delegavimas, terminai. Pildoma tik per pokalbį.</div>';
+  var NS=window.__RO.notes||{},fl=Object.keys(NS).map(function(k){return NS[k]}).filter(function(n){return n.flag||n.comment});
+  if(fl.length) h+=sec('Tavo žymės ir komentarai','<div class="card">'+fl.map(function(n){return '<div class="item" data-item="'+esc(n.key)+'"><div class="t">'+(n.flag?'⚑ ':'💬 ')+esc(n.title)+'</div><div class="x">'+esc(n.comment||'')+'</div></div>'}).join('')+'</div>');
   var all=[].concat((D.tasks||[]).filter(function(r){return !r._done}).map(function(r){return{k:"Darbas",t:r["Užduotis"],d:r["Terminas"],who:r["Deleguota kam"],st:r["Būsena"],z:r._zone}}),
                     (D.delegation||[]).filter(function(r){return !r._done}).map(function(r){return{k:"Deleguota",t:r["Darbas"],d:r["Terminas"],who:r["Atsakingas"],st:r["Būsena"],z:r._zone}}));
   var dated=all.filter(function(x){return /\d{4}-\d{2}-\d{2}/.test(x.d||"")}).sort(function(a,b){return a.d<b.d?-1:1});
@@ -1440,6 +1451,7 @@ V.exec=function(){
      '<b>Darbų sąrašas tuščias.</b> Pasakyk pokalbyje „užsirašyk: …“.',"tasks.md"));
   h+=sec("Delegavimas", list(D.delegation||[],"Delegavimas",function(r){if(r._doneToday) return '<div class="item isdone" data-item="del:'+esc(slug(r["Darbas"]))+'"><div class="m">'+chip("ok","✓ Atlikta šiandien")+'</div><div class="t">'+md(r["Darbas"])+'</div></div>';return '<div class="item" data-item="del:'+esc(slug(r["Darbas"]))+'"><div class="m">'+(/taip/i.test(r["Reikia įsikišti?"]||"")?chip("warn","Reikia įsikišti"):"")+(r["Būsena"]?chip("",plain(r["Būsena"])):"")+'</div><div class="t">'+md(r["Darbas"])+'</div><div class="x">'+md([r["Atsakingas"],r["Terminas"]].filter(function(v){return v&&v.trim()!=="–"}).join(" · "))+'</div></div>'},
      '<b>Deleguotų darbų nėra.</b> Rodomos tik išimtys: vėluoja, nėra atsakingo, blokuoja kitą.',"delegation.md"));
+  var TODAY=new Intl.DateTimeFormat("en-CA",{timeZone:TZ}).format(NOW);h+=workAnalysis(TODAY,function(d){var m=/(\d{4}-\d{2}-\d{2})/.exec(d||"");return m?Math.round((Date.parse(m[1])-Date.parse(TODAY))/864e5):null});
   return h;
 };
 
@@ -1829,26 +1841,62 @@ V.health=function(){
   return h;
 };
 
+
+V.kryptis=function(){
+  var R=D.radar||{},REAL=FIND.filter(function(f){return !f.test_run&&f.domain!=="INVEST"&&!f.duplicate_of});
+  var ATT=R.attention||null;
+  var h='<h1>Kryptis</h1><div class="sub">Tikslai ir su jais susiję signalai. Radar paieška kas trečiadienį 11:41.</div>';
+  var todo=REAL.filter(function(f){return (ATT?ATT.indexOf(f.fingerprint)>=0:(f.priority==="P1"||f.priority==="P2"))&&!triOf(f)});
+  if(todo.length) h+=sec("Reikia tavo sprendimo",'<div class="card">'+todo.map(function(f){return radarCard(f,true)}).join("")+'</div>',todo.length+" laukia");
+  h+='<section class="sec"><div class="goals">'+GOALS.map(function(g){
+    var sig=REAL.filter(function(f){return (g.domains||[]).indexOf(f.domain)>=0&&triOf(f)!=="no"}).sort(function(a,b){return (PRI[a.priority]||9)-(PRI[b.priority]||9)});
+    var extra=sig.length?'<div class="gsig"><div class="gsigh">Radar · '+sig.length+' signalai</div>'+sig.slice(0,3).map(function(f){return '<div class="gsr" data-item="find:'+esc(f.fingerprint)+'"><span class="tag '+esc((f.priority||"").toLowerCase())+'">'+esc(f.priority||"–")+'</span><span>'+esc(f.title)+'</span></div>'}).join("")+(sig.length>3?'<a class="gsmore" data-goto="radar">Dar '+(sig.length-3)+' →</a>':'')+'</div>':'';
+    return goalCard(g).replace(/<\/div>$/,extra+'</div>');
+  }).join("")+'</div><div class="src" style="margin:8px 2px 0">Šaltinis: <code>goals.md</code> ir <code>findings.jsonl</code> · <a data-goto="radar">Visas Radar →</a></div></section>';
+  var iv=D.reports&&D.reports.invest,br=D.reports&&D.reports.brief;
+  h+=sec("Naujausios ataskaitos",'<div class="card">'+
+    (br?'<div class="irow" data-item="rep:brief"><span class="il">Briefas</span><span class="it">'+esc(((br.lines||[]).filter(function(l,i){return i>0&&!/^Duomenys:/.test(l)})[0])||"")+'</span><span class="id">'+esc((br.date||"").slice(5))+'</span></div>':'')+
+    (iv?'<div class="irow" data-item="rep:invest"><span class="il">Sekmadienio apžvalga</span><span class="it">'+esc((iv.lines||[])[0]||"")+'</span><span class="id">'+esc((iv.date||"").slice(5))+'</span></div>':'')+'</div>');
+  return h;
+};
+var FUT_LINKS=[
+  ["VFA mikrociklai","Savaitės planavimas ir krūviai · galima dalintis","https://claude.ai/artifact/RbwUrjGPPbjFE5x23zbKb2"],
+  ["Žaidimo modelio matrica","Principai, fazės, rodikliai","https://claude.ai/artifact/6fWkzLu6B36TcE9vAcwFMT"],
+  ["Individualūs planai (IDP)","Žaidėjų tobulėjimo planai","https://claude.ai/artifact/P12hCuprHJfNwbiwhinnh7"],
+  ["Sezono apžvalga","Rezultatai ir išvados","https://claude.ai/artifact/Xe3hwpEr5HN1wFG7CF62z6"],
+  ["Sezono vertinimas","Žaidimo modelio ir periodizacijos vertinimas","https://claude.ai/artifact/Ni1hMMUdakoG4xktS2PqTj"]];
+V.futbolas=function(){
+  var h='<h1>Futbolas</h1><div class="sub">VFA ir trenerio darbo įrankiai vienoje vietoje.</div>';
+  var vt=(D.tasks||[]).filter(function(r){return !r._done&&r._zone==="VFA"}).map(function(r){var m=/(\d{4}-\d{2}-\d{2})/.exec(r["Terminas"]||"");r._k=m?m[1]:"9999";return r}).sort(function(a,b){return a._k<b._k?-1:a._k>b._k?1:0});
+  h+=sec("Artimiausi VFA darbai",'<div class="card">'+(vt.length?vt.slice(0,5).map(function(r){return '<div class="item" data-item="task:'+esc(r.ID)+'"><div class="t">'+md(r["Užduotis"])+'</div><div class="x">'+esc(r["Terminas"]||"")+'</div></div>'}).join(""):'<div class="empty">Atvirų VFA darbų nėra.</div>')+'<div class="tfoot"><a data-goto="exec">Visi darbai →</a></div></div>');
+  h+=sec("Įrankiai",'<div class="futg">'+FUT_LINKS.map(function(l){return '<a class="card futc" href="'+l[2]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(l[0])+' ↗</b><span>'+esc(l[1])+'</span></a>'}).join("")+'</div>');
+  var LU=libUnread();
+  h+=sec("Trenerio skaitykla",'<div class="card"><div class="item" data-goto="library" style="cursor:pointer"><div class="t">📖 '+(LU.length?LU.length+' neperskaityti straipsniai':'Viskas perskaityta')+'</div><div class="x">Nauji kiekvieną sekmadienį 20:13 · po 2 per savaitę</div></div></div>');
+  return h;
+};
+function sysFoot(){var SB=D.status_board||null;
+  return '<footer class="sysfoot"><button data-goto="health"><span class="dot '+overall+'"></span>'+({ok:"Sistema veikia",warn:"Sistemai reikia dėmesio",bad:"Sistemoje klaidų"}[overall])+(SB?' · '+(SB.veikia||[]).length+' veikia':'')+' →</button><button data-goto="radar">Radar</button><button data-goto="library">Skaitykla</button></footer>';}
+
 /* ---------- navigacija ---------- */
 var TABS=[["overview","Šiandien","M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],
-          ["exec","Executive","M4 6h16M4 12h16M4 18h10"],
-          ["invest","Invest","M4 19V9m6 10V5m6 14v-7m4 7H2"],
-          ["radar","Radar","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12l6-6"],
-          ["health","Sistema","M3 12h4l3-8 4 16 3-8h4"]];
-var LONG={library:"Skaitykla",overview:"Šiandien",exec:"Executive Office",invest:"Investment Desk",radar:"Opportunity Radar",health:"Sistema"};
+          ["kryptis","Kryptis","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 12l6-6"],
+          ["exec","Darbai","M4 6h16M4 12h16M4 18h10"],
+          ["futbolas","Futbolas","M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 3l3 5-3 4-3-4zM3 12l5 1M21 12l-5 1M8 20l1-7M16 20l-1-7"],
+          ["invest","Investicijos","M4 19V9m6 10V5m6 14v-7m4 7H2"]];
+var LONG={library:"Skaitykla",overview:"Šiandien",kryptis:"Kryptis",exec:"Darbai",futbolas:"Futbolas",invest:"Investicijos",radar:"Radar",health:"Sistema"};
 var CUR="overview";
 function rerender(){var y=window.scrollY;show(CUR);window.scrollTo(0,y)}
 function show(id){
   if(!V[id]) id="overview";CUR=id;
-  main.innerHTML=banner()+V[id]();
+  main.innerHTML=banner()+V[id]()+sysFoot();
   if(V[id+"After"]) V[id+"After"]();
   decorate();
-  [].forEach.call(document.querySelectorAll("[data-tab]"),function(b){b.setAttribute("aria-selected",b.dataset.tab===id)});
+  var tabOf={radar:"kryptis",library:"futbolas",health:""};var tid=tabOf[id]!=null?tabOf[id]:id;[].forEach.call(document.querySelectorAll("[data-tab]"),function(b){b.setAttribute("aria-selected",b.dataset.tab===tid)});
   try{ if(location.hash!=="#"+id) history.replaceState(null,"","#"+id); }catch(e){} // Claude peržiūroje istorija neleidžiama
   window.scrollTo(0,0);
 }
 document.getElementById("tabs").innerHTML=TABS.map(function(t){
-  var dot=t[0]==="health"&&overall!=="ok"?' <span class="dot '+overall+'" style="display:inline-block;width:6px;height:6px;box-shadow:none;vertical-align:2px"></span>':'';
+  var dot=false?' <span class="dot '+overall+'" style="display:inline-block;width:6px;height:6px;box-shadow:none;vertical-align:2px"></span>':'';
   return '<button role="tab" data-tab="'+t[0]+'">'+LONG[t[0]]+dot+'</button>'}).join("");
 document.getElementById("bottom").innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="'+t[2]+'"/></svg>'+t[1]+'</button>'}).join("");
 document.addEventListener("click",function(e){if(DRW&&DRW.contains(e.target))return;var it=e.target.closest("#main [data-item]");if(it&&!e.target.closest("a")){e.preventDefault();return openItem(it.getAttribute("data-item"))}var b=e.target.closest("[data-tab]");if(b)return show(b.dataset.tab);var g=e.target.closest("[data-goto]");if(g)return show(g.dataset.goto);var gi=e.target.closest("[data-goto-iv]");if(gi){var el=document.getElementById(gi.getAttribute("data-goto-iv"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}if(e.target.closest("a"))return;var x=e.target.closest("[data-expand]");if(x)x.classList.toggle("open")});

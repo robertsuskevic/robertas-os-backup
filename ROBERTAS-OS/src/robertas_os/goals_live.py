@@ -208,7 +208,8 @@ def build(goals, tasks, delegation, findings, portfolio, w1test, friendly_rows, 
     if today <= date(2026, 12, 7):
         by_goal["06"]["milestone"] = {"date": "2026-12-07", "text": "Rytinio briefo 14 d. testo vertinimas"}
     else:  # 2026-12-17: kasdienis 0–3 baigtas; nauda vertinama sekmadienio 📊 klausimu (W4)
-        by_goal["06"]["indicators"][0]["note"] = (by_goal["06"]["indicators"][0].get("note") or "") + " · 14 d. testas baigtas"
+        # 2026-12-18: 14 d. testo vidurkis kortelėje nebe rodomas (duomenys lieka w1test faile)
+        by_goal["06"]["indicators"] = [i for i in by_goal["06"]["indicators"] if i.get("label") != "Rytinio briefo vertė"]
         sun = today + timedelta(days=(6 - today.weekday()) % 7 or 7)
         by_goal["06"]["milestone"] = {"date": sun.isoformat(), "text": "Sekmadienio naudos klausimas (📊, neprivaloma)"}
     milestone_from_tasks("05")

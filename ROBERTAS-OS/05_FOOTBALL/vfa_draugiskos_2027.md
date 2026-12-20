@@ -9,7 +9,7 @@ _Iš Roberto užrašų, 2026-11-22. Patvirtintos varžybos taip pat yra `tasks.m
 | 2027-01-22 | Paide B – Vilnius FA | Paide (Estija) | 19:30 | Išvyka į Estiją (01-22–23) + bendradarbiavimo susitikimas su Paide. Rungtynės 01-22 (Robertas 2026-12-15) |
 | 2027-01-30 | Skanstes SK – Vilnius FA | Rimi Olympic Center | 14:00 | Transportas (reikia organizuoti) |
 | 2027-02-06 | FC Elva (Estija) – Vilnius FA | Viljandi | 19:00 | Išvyka į Estiją, nakvynė Verevi Motell. Logistika žemiau |
-| 2027-02-13 | Vilnius FA – RFS 2 | Vilnius, Sportima | neaišku | Maniežas Sportima (galutinis grafikas 2026-12-15); pradžios laikas nenurodytas |
+| 2027-02-13 | Vilnius FA – RFS 2 | Vilnius, Žirmūnų maniežas | 15:30 | Maniežas užsakytas 15:00–18:00 vietoje Sportimos (Robertas 2026-12-18) |
 | 2027-02-20 | Ataka – Vilnius FA | Vilnius, Žirmūnai | 14:30 | Įrašyta 2026-12-15 |
 | 2027-02-27 | Vilnius FA – Garliava | Vilnius (VFA namuose) | neaišku | Pradžios laikas nenurodytas (T-060) |
 | 2027-03-03 | Laisva, reikia varžovo | – | – | Trečiadienis |

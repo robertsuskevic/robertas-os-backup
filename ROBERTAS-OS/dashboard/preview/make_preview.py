@@ -1,4 +1,4 @@
-"""D5 peržiūra: iš dashboard/template.html padaro naujos navigacijos variantą.
+"""D5 peržiūra (PANAUDOTA 2026-12-18 su --apply; template.html jau naujas, pakartotinai nebeleisti): iš dashboard/template.html padaro naujos navigacijos variantą.
 Senas Command Center nekeičiamas. Peržiūra tik skaito (be žymų/db), kad žymos
 nepatektų į kitą saugyklą, kurios W1 nemato.
   python3 dashboard/preview/make_preview.py            -> preview/command_center_v2.html (gyvi failai)
@@ -55,7 +55,7 @@ V.kryptis=function(){
   return h;
 };
 var FUT_LINKS=[
-  ["Mikrociklų sistema","Savaitės planavimas ir krūviai","https://claude.ai/artifact/RbwUrjGPPbjFE5x23zbKb2"],
+  ["VFA mikrociklai","Savaitės planavimas ir krūviai · galima dalintis","https://claude.ai/artifact/RbwUrjGPPbjFE5x23zbKb2"],
   ["Žaidimo modelio matrica","Principai, fazės, rodikliai","https://claude.ai/artifact/6fWkzLu6B36TcE9vAcwFMT"],
   ["Individualūs planai (IDP)","Žaidėjų tobulėjimo planai","https://claude.ai/artifact/P12hCuprHJfNwbiwhinnh7"],
   ["Sezono apžvalga","Rezultatai ir išvados","https://claude.ai/artifact/Xe3hwpEr5HN1wFG7CF62z6"],
@@ -63,7 +63,7 @@ var FUT_LINKS=[
 V.futbolas=function(){
   var h='<h1>Futbolas</h1><div class="sub">VFA ir trenerio darbo įrankiai vienoje vietoje.</div>';
   var vt=(D.tasks||[]).filter(function(r){return !r._done&&r._zone==="VFA"}).map(function(r){var m=/(\d{4}-\d{2}-\d{2})/.exec(r["Terminas"]||"");r._k=m?m[1]:"9999";return r}).sort(function(a,b){return a._k<b._k?-1:a._k>b._k?1:0});
-  h+=sec("Artimiausi VFA darbai",'<div class="card">'+(vt.length?vt.slice(0,5).map(function(r){return '<div class="item" data-item="task:'+esc(r.ID)+'"><div class="t">'+md(r["Užduotis"])+'</div><div class="x">'+esc(r["Terminas"]||"")+'</div></div>'}).join(""):'<div class="empty">Atvirų VFA darbų nėra.</div>')+'<div class="tfoot"><a data-goto="exec">Visi darbai →</a></div></div>',vt.length?String(vt.length):"");
+  h+=sec("Artimiausi VFA darbai",'<div class="card">'+(vt.length?vt.slice(0,5).map(function(r){return '<div class="item" data-item="task:'+esc(r.ID)+'"><div class="t">'+md(r["Užduotis"])+'</div><div class="x">'+esc(r["Terminas"]||"")+'</div></div>'}).join(""):'<div class="empty">Atvirų VFA darbų nėra.</div>')+'<div class="tfoot"><a data-goto="exec">Visi darbai →</a></div></div>');
   h+=sec("Įrankiai",'<div class="futg">'+FUT_LINKS.map(function(l){return '<a class="card futc" href="'+l[2]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(l[0])+' ↗</b><span>'+esc(l[1])+'</span></a>'}).join("")+'</div>');
   var LU=libUnread();
   h+=sec("Trenerio skaitykla",'<div class="card"><div class="item" data-goto="library" style="cursor:pointer"><div class="t">📖 '+(LU.length?LU.length+' neperskaityti straipsniai':'Viskas perskaityta')+'</div><div class="x">Nauji kiekvieną sekmadienį 20:13 · po 2 per savaitę</div></div></div>');
@@ -106,10 +106,24 @@ CSS = """
 """
 sub("</style>", CSS + "</style>")
 
-# 5. Tik skaitymas: db neprijungiama
-sub("return claude.use(\"db\").then(function(db){", "return Promise.resolve(null).then(function(db){")
+APPLY = "--apply" in sys.argv  # „keičiam“ (2026-12-18): nauja navigacija tampa pagrindine
+if APPLY:
+    tpl = tpl.replace("'<div class=\"pvbar\">Naujos navigacijos peržiūra · tik skaitymas · žymėk senajame Command Center</div>'+", "")
+else:
+    # 5. Tik skaitymas: db neprijungiama
+    sub("return claude.use(\"db\").then(function(db){", "return Promise.resolve(null).then(function(db){")
 
 out = D / "preview" / "command_center_v2.html"
+if APPLY:
+    import shutil, datetime
+    arch = D.parent / "archyvas" / "2026-12-18" / "dashboard_template_pries_keiciam.html"
+    arch.parent.mkdir(parents=True, exist_ok=True)
+    if not arch.exists():
+        shutil.copy2(D / "template.html", arch)
+    tmp = D / "template.html.tmp"
+    tmp.write_text(tpl, encoding="utf-8"); tmp.replace(D / "template.html")
+    print("APPLIED -> dashboard/template.html (senas: archyvas/2026-12-18/dashboard_template_pries_keiciam.html)")
+    sys.exit(0)
 if "--embed" in sys.argv:
     dj = json.loads((D / "data.json").read_text(encoding="utf-8"))
     data = dj["data"]

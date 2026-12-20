@@ -79,3 +79,9 @@ Taisyklės:
 
 ## Pabaiga
 Jei radai ką nors svarbaus apie esamas pozicijas ar sprendimus, atnaujink `06_INVESTMENTS/decisions.json` (ne daugiau 3 įrašų, tas pats formatas). Kiekvieną savaitę taip pat atnaujink `decisions.json` laukus `market` (headline, 3–5 `facts` su žyma F/A/Į/N, šaltiniu ir URL; `major_move` tik jei indeksų savaitė ≤ −5 %) ir `upcoming` (artimiausi įvykiai su data). IPS ribų pažeidimų į `items` nerašyk: juos Command Center skaičiuoja kodu (`invest_view.py`). Jei Robertas pokalbyje pasako sąskaitos vertę, dienos pokytį ar P/L, įrašyk į `06_INVESTMENTS/account_updates.json` (tik jo skaičius). Kiekvieną P1/P2 radinį registruok (`registry add`, domain INVEST). Įrašyk run_log (`--workflow W4_INVEST_WEEKLY`). Išsaugok `reports/invest/<data>.md`.
+
+## Kopija už projekto ribų (D6, Roberto sprendimas 2026-12-18), po ataskaitos
+1. Prijunk repozitoriją: `add_repo` (owner `robertsuskevic`, repo `robertas-os-backup`, access `push`), tada `git clone --depth 1 https://github.com/robertsuskevic/robertas-os-backup /home/user/robertas-os-backup`.
+2. `python3 tools/offsite_export.py /home/user/robertas-os-backup` (finansų zona neįtraukiama, € sumos pakeičiamos „[€]“; nieko kito į repozitoriją nekelk).
+3. `git add -A`, commit „ROBERTAS OS kopija <data>“, `git -c push.negotiate=true push origin HEAD`. Jei pakeitimų nėra, nieko nekelk.
+4. Pavyko – Robertui nieko nerašyk (pakanka run_log pastabos „offsite ok“). Nepavyko – viena eilutė ataskaitos gale: „⚙️ GitHub kopija šiandien neatnaujinta: <priežastis>“. Nekartok bandymų ciklu.

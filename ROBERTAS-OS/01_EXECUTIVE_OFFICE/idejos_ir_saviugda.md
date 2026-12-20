@@ -12,6 +12,7 @@ _Iš Roberto Apple Notes, 2026-11-22. Tai ne užduotys: rytinis briefas jų neke
 - Playmaker sistema prisilietimams: ar reikia? (VFA)
 - Treniruotės mažiausiems su tėvais (VFA)
 - Futbolo piramidės
+- BePro kameros (VFA): nukelta į ateities planą, 12-18 paklausta jų biudžetų, „pažiūrėkime“ (buvęs T-007)
 
 ## Principai
 - Ambicija!
